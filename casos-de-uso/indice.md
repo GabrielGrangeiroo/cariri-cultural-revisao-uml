@@ -16,5 +16,6 @@ Diagrama base: [diagrama de casos de uso (IHC)](casos-de-uso/diagrama-base-ihc)
 - [UC-044](casos-de-uso/UC-044)
 - [UC-045](casos-de-uso/UC-045)
 - [UC-046](casos-de-uso/UC-046)
+- [UC-071](casos-de-uso/UC-071)
 
 Novos no TP1 (ainda sem texto): UC-081 Solicitar reserva, UC-082 Cancelar reserva, UC-083 Responder solicitação de reserva.
