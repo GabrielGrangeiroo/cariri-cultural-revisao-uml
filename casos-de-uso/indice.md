@@ -17,4 +17,4 @@ Diagrama adaptado: [diagrama de casos de uso do TP1](diagrama-base-ihc)
 - [UC-045](UC-045)
 - [UC-046](UC-046)
 
-Os casos auxiliares UC-069, UC-070 e UC-071 não integram o conjunto dos 14 casos priorizados. Quando uma regra equivalente for necessária, ela deve aparecer como passo interno do caso principal. Os casos de reserva UC-081, UC-082 e UC-083 estão fora do escopo por decisão da equipe.
+Neste rascunho, os casos auxiliares UC-069, UC-070 e UC-071 não integram o conjunto dos 14 casos priorizados. Quando uma regra equivalente for necessária, ela aparece como passo interno do caso principal. Essa proposta aguarda confirmação na call da equipe. Os casos de reserva UC-081, UC-082 e UC-083 estão fora do escopo por decisão da equipe.

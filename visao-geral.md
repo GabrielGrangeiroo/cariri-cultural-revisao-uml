@@ -1,5 +1,10 @@
 # Visão geral do Cariri Cultural
 
+> **Status da issue #2 — verificação pendente**
+>
+> - [ ] Cícero revisar o texto e confirmar a adequação ao TP1.
+> - [ ] Equipe confirmar o recorte final caso a issue #1 altere alguma decisão de escopo.
+
 ## Problema
 
 Informações sobre equipamentos culturais, atrações, eventos e estabelecimentos gastronômicos do Cariri ficam dispersas em diferentes canais, nem sempre estão atualizadas e podem ser difíceis de encontrar. Isso dificulta o planejamento de visitas e reduz a visibilidade de iniciativas culturais e gastronômicas da região.
@@ -23,7 +28,7 @@ Ficam fora deste recorte:
 
 - solicitação, cancelamento ou resposta a reservas;
 - pagamento de anúncios ou ofertas;
-- funcionalidades auxiliares da wiki de IHC que não fazem parte dos 14 casos priorizados, tratadas apenas como regras ou passos internos quando necessário;
+- funcionalidades auxiliares da wiki de IHC que não fazem parte dos 14 casos priorizados, propostas neste rascunho como regras ou passos internos quando necessário; essa decisão ainda precisa ser confirmada pela equipe;
 - integrações operacionais com sistemas próprios de restaurantes, equipamentos culturais ou serviços de pagamento.
 
 A exclusão de reservas decorre da decisão da equipe de manter o Cariri Cultural como um aplicativo de turismo e informação. Implementar reservas exigiria integração com sistemas externos dos estabelecimentos, o que não é objetivo deste trabalho.
