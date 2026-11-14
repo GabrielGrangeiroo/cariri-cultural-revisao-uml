@@ -4,6 +4,7 @@ Equipe 2 (Grupo 02): Alan, Cícero, Neto e Gabriel.
 
 ## Índice
 
+- [Visão geral do sistema](visao-geral)
 - [Casos de uso: especificações base](casos-de-uso/indice)
 - [Diagramas de atividades base (IHC)](atividades/base-ihc)
 - [Regras de negócio (IHC)](referencias-ihc/business-rules)
