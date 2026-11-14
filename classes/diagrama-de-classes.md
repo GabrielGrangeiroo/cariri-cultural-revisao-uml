@@ -4,7 +4,7 @@
 >
 > - [ ] Realizar a call com toda a equipe e registrar data, participantes e decisões na issue #10.
 > - [ ] Decidir os quatro pontos em aberto (Evento, Sessão, Usuário e Imagem, nomes).
-> - [ ] Gerar o arquivo `.puml` em `docs/03-classes/` e a imagem PNG a partir deste diagrama.
+> - [x] Gerar o arquivo `.puml` em `docs/03-classes/` e a imagem PNG a partir deste diagrama.
 > - [ ] Gabriel revisar notação UML, clareza, adequação e consistência; Cícero e Neto também lerem.
 
 > **Apoio de IA:** este protótipo foi rascunhado com apoio do Claude a partir das especificações e regras de negócio publicadas nesta wiki. Ele só vale como artefato da equipe depois da call e da revisão.
@@ -14,6 +14,13 @@
 O diagrama apresenta as classes do domínio necessárias para os 14 casos de uso do TP1: os locais do catálogo (equipamentos culturais e estabelecimentos gastronômicos), os conteúdos administrativos ligados a eles (atrações e ofertas), os perfis administrativos e o registro de auditoria. Reservas, avaliações, sinalizações comunitárias, roteiros e pagamentos ficam fora do recorte e não aparecem no diagrama.
 
 Os nomes seguem a sugestão da issue #10: CamelCase e sem acento, para que o código e os diagramas de sequência usem os mesmos nomes.
+
+## Arquivos do diagrama
+
+- Fonte PlantUML: [`docs/03-classes/diagrama-de-classes-v1.puml`](../docs/03-classes/diagrama-de-classes-v1.puml)
+- Imagem gerada a partir da fonte: [`docs/03-classes/diagrama-de-classes-v1.png`](../docs/03-classes/diagrama-de-classes-v1.png)
+
+O arquivo `.puml` é a fonte oficial. Ao alterar o diagrama, edite o `.puml`, copie o mesmo conteúdo para o bloco abaixo e gere o PNG de novo, para que os três fiquem iguais.
 
 ## Diagrama editável
 
