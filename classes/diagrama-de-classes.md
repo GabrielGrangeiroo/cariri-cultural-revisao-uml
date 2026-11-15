@@ -105,7 +105,6 @@ package "Catálogo" #E3F2FD {
     - fotoReal: Boolean
   }
 
-  class CatalogoRegional
 }
 
 package "Conteúdo administrativo" #E8F5E9 {
@@ -209,8 +208,6 @@ AdministradorEstabelecimento "1" -- "1" EstabelecimentoGastronomico : administra
 AbcAdministrador "1" -- "0..*" Sessao : inicia >
 AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 
-CatalogoRegional ..> AbcLocal : consulta
-CatalogoRegional ..> Evento : consulta
 @enduml
 ```
 
@@ -225,7 +222,6 @@ CatalogoRegional ..> Evento : consulta
 - **Horários:** `HorarioFuncionamento` separa horário regular e excepcional (feriados), para atender à RN-021 e ao A1 de UC-006.
 - **Proveniência:** `fonteDados` e `dataUltimaVerificacao` ficam em `AbcLocal` e atendem à RN-081 sem trazer o UC-071 de volta como caso de uso.
 - **Taxonomia controlada:** `Categoria` é classe, e não texto livre, porque os filtros só aceitam valores aprovados (RN-004 e E1 de UC-005). O público a que o local se adequa (família, crianças etc.) é tratado como categoria, e não como classe própria.
-- **Busca:** `CatalogoRegional` representa a consulta de locais e eventos (UC-004, UC-005, UC-009). Ela pode virar a classe de controle nos diagramas de sequência SEQ01.
 
 ## Pontos para decidir na call
 
@@ -240,7 +236,7 @@ CatalogoRegional ..> Evento : consulta
 
 | Classe | Casos de uso | Regras de negócio |
 |--------|--------------|-------------------|
-| `AbcLocal`, `Categoria`, `CatalogoRegional` | UC-004, UC-005, UC-006 | RN-003, RN-004, RN-005, RN-068 |
+| `AbcLocal`, `Categoria` | UC-004, UC-005, UC-006 | RN-003, RN-004, RN-005, RN-068 |
 | `HorarioFuncionamento`, `Imagem` | UC-006 | RN-014, RN-016, RN-021 |
 | `EquipamentoCultural` | UC-034, UC-035 | RN-068, RN-095 |
 | `EstabelecimentoGastronomico` | UC-043 | RN-011, RN-028, RN-095 |
