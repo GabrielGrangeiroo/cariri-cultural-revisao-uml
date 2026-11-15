@@ -204,7 +204,7 @@ AbcAdministrador <|-- AdministradorEquipamento
 AbcAdministrador <|-- AdministradorEstabelecimento
 
 AdministradorEquipamento "1" -- "1" EquipamentoCultural : administra >
-AdministradorEstabelecimento "1" -- "1" EstabelecimentoGastronomico : administra >
+AdministradorEstabelecimento "1" -- "1..*" EstabelecimentoGastronomico : administra >
 AbcAdministrador "1" -- "0..*" Sessao : inicia >
 AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 
@@ -217,7 +217,7 @@ AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 - **Evento como especialização de local:** uma festa, um encontro ou outra programação pontual não se enquadra em equipamento cultural nem em estabelecimento gastronômico. `Evento` herda nome, descrição, endereço, estado, horários e imagens de `AbcLocal` e guarda só `inicio`, `fim` e `programacaoMusical`. Um evento pode ser sediado por outro local (associação `sedia`, opcional) ou acontecer por conta própria, como numa praça.
 - **Composição para conteúdos administrativos:** uma `Atracao` só existe vinculada a um equipamento, e uma `Oferta` só existe vinculada a um estabelecimento (RN-071). A remoção é lógica: o `estado` passa a `INATIVO` e o histórico fica em `RegistroAuditoria` (RN-074, RN-075).
 - **Estado de publicação:** `AbcLocal`, `Atracao` e `Oferta` usam a mesma enumeração `EnumEstadoPublicacao`; `Evento` a herda de `AbcLocal`. Cadastros com dados mínimos pendentes ficam `PENDENTE` (A1 de UC-034, UC-039, UC-043 e UC-044). Ofertas vencidas ficam `INATIVO` ou `ARQUIVADO` (RN-073).
-- **Perfis administrativos:** `AbcAdministrador` tem três especializações, uma por ator do diagrama de casos de uso. O vínculo com o local (RN-066, RN-067) é a associação `administra`, de um para um: cada administrador de equipamento ou de estabelecimento responde por um único local, e cada local tem um único administrador. O administrador da plataforma gerencia qualquer local e por isso não tem essa associação.
+- **Perfis administrativos:** `AbcAdministrador` tem três especializações, uma por ator do diagrama de casos de uso. O vínculo com o local (RN-066, RN-067) é a associação `administra`. Para equipamentos ela é de um para um. Um administrador de estabelecimento pode administrar um ou mais estabelecimentos, e cada estabelecimento tem um único administrador. O administrador da plataforma gerencia qualquer local e por isso não tem essa associação.
 - **Auditoria:** `RegistroAuditoria` guarda responsável, data e hora, tipo de ação e recurso afetado (RN-076). `conteudoAnterior` guarda o histórico exigido pela RN-075.
 - **Horários:** `HorarioFuncionamento` separa horário regular e excepcional (feriados), para atender à RN-021 e ao A1 de UC-006.
 - **Proveniência:** `fonteDados` e `dataUltimaVerificacao` ficam em `AbcLocal` e atendem à RN-081 sem trazer o UC-071 de volta como caso de uso.
