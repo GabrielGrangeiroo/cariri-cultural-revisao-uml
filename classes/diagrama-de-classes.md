@@ -34,8 +34,20 @@ skinparam shadowing false
 skinparam packageStyle rectangle
 hide empty members
 hide circle
+skinparam dpi 150
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BorderColor #555555
+  FontStyle bold
+}
 
-package "Catálogo" {
+package "Catálogo" #E3F2FD {
   class AbcLocal {
     - id: Long
     - nome: String
@@ -96,7 +108,7 @@ package "Catálogo" {
   class CatalogoRegional
 }
 
-package "Conteúdo administrativo" {
+package "Conteúdo administrativo" #E8F5E9 {
   class Atracao {
     - id: Long
     - titulo: String
@@ -122,7 +134,7 @@ package "Conteúdo administrativo" {
   }
 }
 
-package "Acesso e auditoria" {
+package "Acesso e auditoria" #FFF3E0 {
   class AbcAdministrador {
     - id: Long
     - nome: String
@@ -151,21 +163,21 @@ package "Acesso e auditoria" {
   }
 }
 
-class EnumEstadoPublicacao {
+class EnumEstadoPublicacao #EEEEEE {
   PENDENTE
   PUBLICADO
   INATIVO
   ARQUIVADO
 }
 
-class EnumTipoAcao {
+class EnumTipoAcao #EEEEEE {
   CRIACAO
   EDICAO
   REMOCAO
   ASSOCIACAO
 }
 
-class EnumFormatoAtendimento {
+class EnumFormatoAtendimento #EEEEEE {
   MESA_COM_GARCOM
   SELF_SERVICE
   RODIZIO
@@ -217,8 +229,8 @@ CatalogoRegional ..> Evento : consulta
 
 ## Pontos para decidir na call
 
-| # | Pergunta da issue #10 | Proposta deste protótipo |
-| --- | --- | --- |
+| \# | Pergunta da issue #10 | Proposta deste protótipo |
+|----|-----------------------|--------------------------|
 | 1 | Existe a classe `Evento`? | **Sim, como especialização de `AbcLocal`.** UC-004 pesquisa eventos e UC-009 lista a programação com data, horário e programação musical. Atenção: nenhum dos 14 casos de uso cadastra eventos. A equipe precisa decidir se o evento entra como parte da atração ("programação associada", RN-012) ou se a origem dos eventos fica registrada como limitação. |
 | 2 | `Sessao` vira classe? | **Sim.** UC-038 inicia uma sessão com escopo de acesso, e o SEQ03 (issue #20) vai precisar de um objeto para representá-la. |
 | 3 | `Usuario` e `Imagem` ficam? | **Usuario sai:** o visitante não se autentica (RN-022), então só os administradores têm conta; os dados de login ficam em `AbcAdministrador`. **Imagem fica:** UC-006 exibe fotos e a RN-014 exige pelo menos três para publicar. Falta alguém assumir `Imagem` nas issues de implementação (#29 a #32). |
@@ -227,7 +239,7 @@ CatalogoRegional ..> Evento : consulta
 ## Rastreabilidade com os casos de uso
 
 | Classe | Casos de uso | Regras de negócio |
-| --- | --- | --- |
+|--------|--------------|-------------------|
 | `AbcLocal`, `Categoria`, `CatalogoRegional` | UC-004, UC-005, UC-006 | RN-003, RN-004, RN-005, RN-068 |
 | `HorarioFuncionamento`, `Imagem` | UC-006 | RN-014, RN-016, RN-021 |
 | `EquipamentoCultural` | UC-034, UC-035 | RN-068, RN-095 |
