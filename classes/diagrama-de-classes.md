@@ -2,8 +2,8 @@
 
 > **Status da issue #10 — protótipo para discussão na call**
 >
-> - [ ] Realizar a call com toda a equipe e registrar data, participantes e decisões na issue #10.
-> - [ ] Decidir os quatro pontos em aberto (Evento, Sessão, Usuário e Imagem, nomes).
+> - [x] Realizar a call com toda a equipe e registrar data, participantes e decisões na issue #10.
+> - [x] Decidir os quatro pontos em aberto (Evento, Sessão, Usuário e Imagem, nomes).
 > - [x] Gerar o arquivo `.puml` em `docs/03-classes/` e a imagem PNG a partir deste diagrama.
 > - [ ] Gabriel revisar notação UML, clareza, adequação e consistência; Cícero e Neto também lerem.
 
