@@ -4,9 +4,10 @@ skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 hide empty members
+hide circle
 
 package "Catálogo" {
-  abstract class Local {
+  class AbcLocal {
     - id: Long
     - nome: String
     - descricao: String
@@ -21,36 +22,31 @@ package "Catálogo" {
     - regrasDoLocal: String
     - fonteDados: String
     - dataUltimaVerificacao: Date
-    - estado: EstadoPublicacao
-    + atendeDadosMinimos(): Boolean
-    + estaAberto(momento: DateTime): Boolean
-    + publicar(): void
-    + inativar(): void
+    - estado: EnumEstadoPublicacao
   }
 
   class EquipamentoCultural {
     - tipo: String
     - valorEntrada: Decimal [0..1]
     - servicosDisponiveis: String
-    + adicionarAtracao(atracao: Atracao): void
   }
 
   class EstabelecimentoGastronomico {
     - cardapio: String
     - faixaPrecos: String
     - couvertArtistico: Decimal [0..1]
-    - formatoAtendimento: FormatoAtendimento
-    + adicionarOferta(oferta: Oferta): void
+    - formatoAtendimento: EnumFormatoAtendimento
+  }
+
+  class Evento {
+    - inicio: DateTime
+    - fim: DateTime
+    - programacaoMusical: String [0..1]
   }
 
   class Categoria {
     - nome: String
     - aprovada: Boolean
-  }
-
-  class PerfilPublico {
-    - nome: String
-    - aprovado: Boolean
   }
 
   class HorarioFuncionamento {
@@ -68,11 +64,7 @@ package "Catálogo" {
     - fotoReal: Boolean
   }
 
-  class CatalogoRegional {
-    + pesquisar(termo: String): Local [*]
-    + filtrar(categoria: Categoria [0..1], perfil: PerfilPublico [0..1]): Local [*]
-    + listarEventos(local: Local, inicio: Date, fim: Date): Evento [*]
-  }
+  class CatalogoRegional
 }
 
 package "Conteúdo administrativo" {
@@ -87,9 +79,7 @@ package "Conteúdo administrativo" {
     - adequacaoInfantil: String
     - segurancaEntorno: String
     - contato: String
-    - estado: EstadoPublicacao
-    + atendeDadosMinimos(): Boolean
-    + inativar(motivo: String): void
+    - estado: EnumEstadoPublicacao
   }
 
   class Oferta {
@@ -99,33 +89,17 @@ package "Conteúdo administrativo" {
     - responsavel: String
     - inicioValidade: Date
     - fimValidade: Date
-    - estado: EstadoPublicacao
-    + estaVigente(data: Date): Boolean
-    + inativar(): void
-  }
-
-  class Evento {
-    - id: Long
-    - titulo: String
-    - descricao: String
-    - inicio: DateTime
-    - fim: DateTime
-    - programacaoMusical: String [0..1]
-    - estado: EstadoPublicacao
-    + estaDisponivel(): Boolean
+    - estado: EnumEstadoPublicacao
   }
 }
 
 package "Acesso e auditoria" {
-  abstract class Administrador {
+  class AbcAdministrador {
     - id: Long
     - nome: String
     - email: String
     - senhaHash: String
     - ativo: Boolean
-    + verificarCredenciais(senha: String): Boolean
-    + iniciarSessao(): Sessao
-    + podeGerenciar(local: Local): Boolean
   }
 
   class AdministradorPlataforma
@@ -136,35 +110,33 @@ package "Acesso e auditoria" {
     - token: String
     - inicio: DateTime
     - expiraEm: DateTime
-    + estaValida(): Boolean
-    + encerrar(): void
   }
 
   class RegistroAuditoria {
     - id: Long
     - dataHora: DateTime
-    - tipoAcao: TipoAcao
+    - tipoAcao: EnumTipoAcao
     - recursoAfetado: String
     - idRecurso: Long
     - conteudoAnterior: String [0..1]
   }
 }
 
-enum EstadoPublicacao {
+class EnumEstadoPublicacao {
   PENDENTE
   PUBLICADO
   INATIVO
   ARQUIVADO
 }
 
-enum TipoAcao {
+class EnumTipoAcao {
   CRIACAO
   EDICAO
   REMOCAO
   ASSOCIACAO
 }
 
-enum FormatoAtendimento {
+class EnumFormatoAtendimento {
   MESA_COM_GARCOM
   SELF_SERVICE
   RODIZIO
@@ -173,36 +145,29 @@ enum FormatoAtendimento {
   OUTRO
 }
 
-Local <|-- EquipamentoCultural
-Local <|-- EstabelecimentoGastronomico
+AbcLocal <|-- EquipamentoCultural
+AbcLocal <|-- EstabelecimentoGastronomico
+AbcLocal <|-- Evento
 
-Local "0..*" --> "1" Categoria : classificado em
-Local "0..*" --> "0..*" PerfilPublico : adequado a
-Local "1" *-- "0..*" HorarioFuncionamento : funciona em
-Local "0..1" *-- "0..*" Imagem : exibe
+AbcLocal "0..*" --> "1" Categoria : classificado em
+AbcLocal "1" *-- "0..*" HorarioFuncionamento : funciona em
+AbcLocal "0..1" *-- "0..*" Imagem : exibe
 Atracao "0..1" *-- "0..*" Imagem : exibe
-Local "1" o-- "0..*" Evento : sedia
+AbcLocal "0..1" o-- "0..*" Evento : sedia
 Atracao "0..1" -- "0..*" Evento : programação
 
 EquipamentoCultural "1" *-- "0..*" Atracao : oferece
 EstabelecimentoGastronomico "1" *-- "0..*" Oferta : divulga
 
-Administrador <|-- AdministradorPlataforma
-Administrador <|-- AdministradorEquipamento
-Administrador <|-- AdministradorEstabelecimento
+AbcAdministrador <|-- AdministradorPlataforma
+AbcAdministrador <|-- AdministradorEquipamento
+AbcAdministrador <|-- AdministradorEstabelecimento
 
-AdministradorEquipamento "0..*" -- "0..*" EquipamentoCultural : administra >
-AdministradorEstabelecimento "0..*" -- "0..*" EstabelecimentoGastronomico : administra >
-Administrador "1" -- "0..*" Sessao : inicia >
-Administrador "1" -- "0..*" RegistroAuditoria : responsável por >
+AdministradorEquipamento "1" -- "1" EquipamentoCultural : administra >
+AdministradorEstabelecimento "1" -- "1" EstabelecimentoGastronomico : administra >
+AbcAdministrador "1" -- "0..*" Sessao : inicia >
+AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 
-CatalogoRegional ..> Local : consulta
+CatalogoRegional ..> AbcLocal : consulta
 CatalogoRegional ..> Evento : consulta
-
-note bottom of Imagem
-  Cada imagem pertence a um Local
-  ou a uma Atracao, nunca aos dois.
-  Publicar exige pelo menos 3 fotos
-  reais (RN-014, RN-016).
-end note
 @enduml
