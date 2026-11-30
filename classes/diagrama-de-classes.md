@@ -1,10 +1,14 @@
-# Diagrama de classes do TP1 (v1, protótipo)
+# CLS01 · Diagrama de classes do TP1 (v1)
 
-> **Status da issue #10 — protótipo para discussão na call**
+**ID:** CLS01 · **Autor:** Alan · **Revisor:** Gabriel
+
+> **Status da issue #10 — aguardando revisão**
 >
 > - [x] Realizar a call com toda a equipe e registrar data, participantes e decisões na issue #10.
 > - [x] Decidir os quatro pontos em aberto (Evento, Sessão, Usuário e Imagem, nomes).
 > - [x] Gerar o arquivo `.puml` em `docs/03-classes/` e a imagem PNG a partir deste diagrama.
+> - [x] Acrescentar os métodos principais, base para os diagramas de sequência.
+> - [ ] Registrar o comentário da call (data, participantes e decisões) na issue #10.
 > - [ ] Gabriel revisar notação UML, clareza, adequação e consistência; Cícero e Neto também lerem.
 
 > **Apoio de IA:** este protótipo foi rascunhado com apoio do Claude a partir das especificações e regras de negócio publicadas nesta wiki. Ele só vale como artefato da equipe depois da call e da revisão.
@@ -13,9 +17,9 @@
 
 O diagrama apresenta as classes do domínio necessárias para os 14 casos de uso do TP1: os locais do catálogo (equipamentos culturais, estabelecimentos gastronômicos e eventos), os conteúdos administrativos ligados a eles (atrações e ofertas), os perfis administrativos e o registro de auditoria. Reservas, avaliações, sinalizações comunitárias, roteiros e pagamentos ficam fora do recorte e não aparecem no diagrama.
 
-Nesta etapa o diagrama mostra só atributos e relacionamentos; os métodos ficam para uma etapa posterior.
+A especificação do TP1 não exige métodos no diagrama de classes, mas os diagramas de sequência precisam deles. Por isso o diagrama traz um conjunto amplo de métodos candidatos; a equipe escolhe os principais para os diagramas de sequência (ver [Métodos](#métodos)).
 
-Os nomes seguem a sugestão da issue #10: CamelCase e sem acento, para que o código e os diagramas de sequência usem os mesmos nomes. Classes abstratas levam o prefixo `Abc` (`AbcLocal`, `AbcAdministrador`) e enumerações levam o prefixo `Enum` (`EnumEstadoPublicacao`, `EnumTipoAcao`, `EnumFormatoAtendimento`), no lugar dos estereótipos `<<abstract>>` e `<<enumeration>>`.
+Os nomes seguem a sugestão da issue #10: CamelCase e sem acento, para que o código e os diagramas de sequência usem os mesmos nomes. Classes abstratas levam o prefixo `Abc` (`AbcLocal`, `AbcAdministrador`) e aparecem com o nome em itálico e enumerações levam o prefixo `Enum` (`EnumEstadoPublicacao`, `EnumTipoAcao`, `EnumFormatoAtendimento`), no lugar dos estereótipos `<<abstract>>` e `<<enumeration>>`.
 
 ## Arquivos do diagrama
 
@@ -28,7 +32,7 @@ O arquivo `.puml` é a fonte oficial. Ao alterar o diagrama, edite o `.puml`, co
 
 ```plantuml
 @startuml
-title Cariri Cultural — Diagrama de classes do domínio (v1, protótipo)
+title CLS01 · Cariri Cultural — Diagrama de classes do domínio (v1) · Autor: Alan · Revisor: Gabriel
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
@@ -48,7 +52,7 @@ skinparam package {
 }
 
 package "Catálogo" #E3F2FD {
-  class AbcLocal {
+  abstract class AbcLocal {
     - id: Long
     - nome: String
     - descricao: String
@@ -64,12 +68,26 @@ package "Catálogo" #E3F2FD {
     - fonteDados: String
     - dataUltimaVerificacao: Date
     - estado: EnumEstadoPublicacao
+    --
+    + {static} findOneById(id: Long): AbcLocal
+    + {static} findOnePublishedById(id: Long): AbcLocal
+    + {static} findAllByTermo(termo: String): AbcLocal [*]
+    + {static} findAllByCategorias(categorias: Categoria [*]): AbcLocal [*]
+    + {static} validateSearchParams(termo: String [0..1], categorias: Categoria [*]): void
+    + getMissingData(): String [*]
+    + publish(): EnumEstadoPublicacao
+    + isOpenAt(dataHora: DateTime): Boolean
   }
 
   class EquipamentoCultural {
     - tipo: String
     - valorEntrada: Decimal [0..1]
     - servicosDisponiveis: String
+    --
+    + {static} create(dados: Map): EquipamentoCultural
+    + {static} update(id: Long, dados: Map): EquipamentoCultural
+    + {static} validateUniqueNome(nome: String, cidade: String): void
+    + findAllAtracoes(): Atracao [*]
   }
 
   class EstabelecimentoGastronomico {
@@ -77,17 +95,29 @@ package "Catálogo" #E3F2FD {
     - faixaPrecos: String
     - couvertArtistico: Decimal [0..1]
     - formatoAtendimento: EnumFormatoAtendimento
+    --
+    + {static} create(dados: Map): EstabelecimentoGastronomico
+    + {static} validateUniqueCnpj(cnpj: String): void
+    + findAllOfertasVigentes(data: Date): Oferta [*]
   }
 
   class Evento {
     - inicio: DateTime
     - fim: DateTime
     - programacaoMusical: String [0..1]
+    --
+    + {static} findAllByPeriodo(inicio: Date, fim: Date): Evento [*]
+    + {static} findAllByLocalId(localId: Long): Evento [*]
+    + {static} expireFinished(dataReferencia: DateTime): Integer
+    + isFinished(dataReferencia: DateTime): Boolean
   }
 
   class Categoria {
     - nome: String
     - aprovada: Boolean
+    --
+    + {static} findAllApproved(): Categoria [*]
+    + {static} validateApproved(nomes: String [*]): Categoria [*]
   }
 
   class HorarioFuncionamento {
@@ -96,6 +126,8 @@ package "Catálogo" #E3F2FD {
     - abertura: Time
     - fechamento: Time
     - excepcional: Boolean
+    --
+    + covers(dataHora: DateTime): Boolean
   }
 
   class Imagem {
@@ -103,6 +135,9 @@ package "Catálogo" #E3F2FD {
     - legenda: String
     - dataRegistro: Date
     - fotoReal: Boolean
+    --
+    + {static} create(dados: Map): Imagem
+    + {static} countRealPhotosByLocalId(localId: Long): Integer
   }
 
 }
@@ -120,6 +155,13 @@ package "Conteúdo administrativo" #E8F5E9 {
     - segurancaEntorno: String
     - contato: String
     - estado: EnumEstadoPublicacao
+    --
+    + {static} create(equipamentoId: Long, dados: Map): Atracao
+    + {static} findOneById(id: Long): Atracao
+    + {static} update(id: Long, dados: Map): Atracao
+    + {static} inactivateById(id: Long): Atracao
+    + getMissingData(): String [*]
+    + updateVisibility(): EnumEstadoPublicacao
   }
 
   class Oferta {
@@ -130,26 +172,57 @@ package "Conteúdo administrativo" #E8F5E9 {
     - inicioValidade: Date
     - fimValidade: Date
     - estado: EnumEstadoPublicacao
+    --
+    + {static} create(estabelecimentoId: Long, dados: Map): Oferta
+    + {static} findOneById(id: Long): Oferta
+    + {static} update(id: Long, dados: Map): Oferta
+    + {static} inactivateById(id: Long): Oferta
+    + {static} expireOverdue(dataReferencia: Date): Integer
+    + isValidAt(data: Date): Boolean
+    + getMissingData(): String [*]
+    + updateVisibility(): EnumEstadoPublicacao
   }
 }
 
 package "Acesso e auditoria" #FFF3E0 {
-  class AbcAdministrador {
+  abstract class AbcAdministrador {
     - id: Long
     - nome: String
     - email: String
     - senhaHash: String
     - ativo: Boolean
+    --
+    + {static} findOneById(id: Long): AbcAdministrador
+    + {static} findOneByEmail(email: String): AbcAdministrador
+    + {static} getAuthenticated(email: String, senha: String): AbcAdministrador
+    - {static} hashPassword(senha: String): String
+    - {static} comparePassword(senhaInformada: String, senhaHash: String): Boolean
+    + {abstract} can(acao: String, recurso: Object [0..1]): Boolean
   }
 
-  class AdministradorPlataforma
-  class AdministradorEquipamento
-  class AdministradorEstabelecimento
+  class AdministradorPlataforma {
+    + can(acao: String, recurso: Object [0..1]): Boolean
+  }
+
+  class AdministradorEquipamento {
+    + can(acao: String, recurso: Object [0..1]): Boolean
+    + getEquipamento(): EquipamentoCultural
+  }
+
+  class AdministradorEstabelecimento {
+    + can(acao: String, recurso: Object [0..1]): Boolean
+    + findAllEstabelecimentos(): EstabelecimentoGastronomico [*]
+  }
 
   class Sessao {
     - token: String
     - inicio: DateTime
     - expiraEm: DateTime
+    --
+    + {static} create(administradorId: Long): Sessao
+    + {static} findOneValidByToken(token: String): Sessao
+    + {static} renew(sessaoId: Long): Sessao
+    + {static} expireById(sessaoId: Long): Sessao
   }
 
   class RegistroAuditoria {
@@ -159,6 +232,9 @@ package "Acesso e auditoria" #FFF3E0 {
     - recursoAfetado: String
     - idRecurso: Long
     - conteudoAnterior: String [0..1]
+    --
+    + {static} create(administradorId: Long, tipoAcao: EnumTipoAcao, recursoAfetado: String, idRecurso: Long, conteudoAnterior: String [0..1]): RegistroAuditoria
+    + {static} findAllByRecurso(recursoAfetado: String, idRecurso: Long): RegistroAuditoria [*]
   }
 }
 
@@ -223,7 +299,36 @@ AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 - **Proveniência:** `fonteDados` e `dataUltimaVerificacao` ficam em `AbcLocal` e atendem à RN-081 sem trazer o UC-071 de volta como caso de uso.
 - **Taxonomia controlada:** `Categoria` é classe, e não texto livre, porque os filtros só aceitam valores aprovados (RN-004 e E1 de UC-005). O público a que o local se adequa (família, crianças etc.) é tratado como categoria, e não como classe própria.
 
-## Pontos para decidir na call
+## Métodos
+
+Os métodos seguem o padrão de declaração usado no projeto de referência do Alan ([nextlab.tec.br](https://github.com/alan-mendes-ufca/nextlab.tec.br), pasta `models/`): verbos curtos em inglês, iguais aos do código, e parâmetros com os nomes dos atributos do domínio.
+
+| Padrão | Uso | Exemplos |
+|--------|-----|----------|
+| `create(dados)` | Cadastro (operação da classe, `{static}`) | `EquipamentoCultural.create`, `Atracao.create`, `Oferta.create` |
+| `update(id, dados)` | Edição | `EquipamentoCultural.update`, `Atracao.update`, `Oferta.update` |
+| `findOneBy…` / `findAllBy…` | Consultas | `AbcLocal.findAllByTermo`, `Evento.findAllByPeriodo`, `Sessao.findOneValidByToken` |
+| `validate…` | Validações que lançam erro de validação | `AbcLocal.validateSearchParams`, `Categoria.validateApproved`, `EstabelecimentoGastronomico.validateUniqueCnpj` |
+| `inactivateById` / `expire…` | Remoção lógica e expiração | `Atracao.inactivateById`, `Oferta.expireOverdue`, `Sessao.expireById` |
+| `can(acao, recurso)` | Autorização por perfil | Abstrato em `AbcAdministrador`, redefinido em cada especialização (RN-066, RN-067) |
+| `getAuthenticated(email, senha)` | Autenticação; usa `hashPassword` e `comparePassword`, privados | `AbcAdministrador.getAuthenticated` |
+
+Métodos sublinhados (`{static}`) agem sobre a classe, como cadastro e consultas. Os demais agem sobre um objeto já carregado, como `isOpenAt`, `getMissingData` e `updateVisibility`.
+
+### Candidatos para os diagramas de sequência
+
+| Diagrama | Caso de uso | Métodos envolvidos |
+|----------|-------------|--------------------|
+| SEQ01 | UC-004 Pesquisar | `AbcLocal.validateSearchParams`, `AbcLocal.findAllByTermo` |
+| SEQ02 | UC-005 Filtrar | `Categoria.validateApproved`, `AbcLocal.findAllByCategorias` |
+| SEQ03 | UC-038 Autenticar | `AbcAdministrador.getAuthenticated`, `Sessao.create`, `Sessao.findOneValidByToken` |
+| SEQ04 | UC-045 Editar oferta | `Sessao.findOneValidByToken`, `AbcAdministrador.can`, `Oferta.findOneById`, `Oferta.update`, `Oferta.updateVisibility`, `RegistroAuditoria.create` |
+| SEQ05 | UC-039 Cadastrar atração | `AbcAdministrador.can`, `Atracao.create`, `Atracao.getMissingData`, `Atracao.updateVisibility`, `RegistroAuditoria.create` |
+| SEQ06 | UC-044 Cadastrar oferta | `AbcAdministrador.can`, `Oferta.create`, `Oferta.getMissingData`, `Oferta.updateVisibility`, `RegistroAuditoria.create` |
+| SEQ07 | UC-034 Cadastrar equipamento | `AbcAdministrador.can`, `EquipamentoCultural.validateUniqueNome`, `EquipamentoCultural.create`, `AbcLocal.publish`, `RegistroAuditoria.create` |
+| SEQ08 | UC-006 Consultar perfil | `AbcLocal.findOnePublishedById`, `AbcLocal.isOpenAt`, `HorarioFuncionamento.covers` |
+
+## Pontos decididos na call
 
 | \# | Pergunta da issue #10 | Proposta deste protótipo |
 |----|-----------------------|--------------------------|

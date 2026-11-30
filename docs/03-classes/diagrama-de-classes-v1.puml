@@ -1,13 +1,25 @@
 @startuml
-title Cariri Cultural — Diagrama de classes do domínio (v1, protótipo)
+title CLS01 · Cariri Cultural — Diagrama de classes do domínio (v1) · Autor: Alan · Revisor: Gabriel
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
 hide empty members
 hide circle
+skinparam dpi 150
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BorderColor #555555
+  FontStyle bold
+}
 
-package "Catálogo" {
-  class AbcLocal {
+package "Catálogo" #E3F2FD {
+  abstract class AbcLocal {
     - id: Long
     - nome: String
     - descricao: String
@@ -23,12 +35,26 @@ package "Catálogo" {
     - fonteDados: String
     - dataUltimaVerificacao: Date
     - estado: EnumEstadoPublicacao
+    --
+    + {static} findOneById(id: Long): AbcLocal
+    + {static} findOnePublishedById(id: Long): AbcLocal
+    + {static} findAllByTermo(termo: String): AbcLocal [*]
+    + {static} findAllByCategorias(categorias: Categoria [*]): AbcLocal [*]
+    + {static} validateSearchParams(termo: String [0..1], categorias: Categoria [*]): void
+    + getMissingData(): String [*]
+    + publish(): EnumEstadoPublicacao
+    + isOpenAt(dataHora: DateTime): Boolean
   }
 
   class EquipamentoCultural {
     - tipo: String
     - valorEntrada: Decimal [0..1]
     - servicosDisponiveis: String
+    --
+    + {static} create(dados: Map): EquipamentoCultural
+    + {static} update(id: Long, dados: Map): EquipamentoCultural
+    + {static} validateUniqueNome(nome: String, cidade: String): void
+    + findAllAtracoes(): Atracao [*]
   }
 
   class EstabelecimentoGastronomico {
@@ -36,17 +62,29 @@ package "Catálogo" {
     - faixaPrecos: String
     - couvertArtistico: Decimal [0..1]
     - formatoAtendimento: EnumFormatoAtendimento
+    --
+    + {static} create(dados: Map): EstabelecimentoGastronomico
+    + {static} validateUniqueCnpj(cnpj: String): void
+    + findAllOfertasVigentes(data: Date): Oferta [*]
   }
 
   class Evento {
     - inicio: DateTime
     - fim: DateTime
     - programacaoMusical: String [0..1]
+    --
+    + {static} findAllByPeriodo(inicio: Date, fim: Date): Evento [*]
+    + {static} findAllByLocalId(localId: Long): Evento [*]
+    + {static} expireFinished(dataReferencia: DateTime): Integer
+    + isFinished(dataReferencia: DateTime): Boolean
   }
 
   class Categoria {
     - nome: String
     - aprovada: Boolean
+    --
+    + {static} findAllApproved(): Categoria [*]
+    + {static} validateApproved(nomes: String [*]): Categoria [*]
   }
 
   class HorarioFuncionamento {
@@ -55,6 +93,8 @@ package "Catálogo" {
     - abertura: Time
     - fechamento: Time
     - excepcional: Boolean
+    --
+    + covers(dataHora: DateTime): Boolean
   }
 
   class Imagem {
@@ -62,12 +102,14 @@ package "Catálogo" {
     - legenda: String
     - dataRegistro: Date
     - fotoReal: Boolean
+    --
+    + {static} create(dados: Map): Imagem
+    + {static} countRealPhotosByLocalId(localId: Long): Integer
   }
 
-  class CatalogoRegional
 }
 
-package "Conteúdo administrativo" {
+package "Conteúdo administrativo" #E8F5E9 {
   class Atracao {
     - id: Long
     - titulo: String
@@ -80,6 +122,13 @@ package "Conteúdo administrativo" {
     - segurancaEntorno: String
     - contato: String
     - estado: EnumEstadoPublicacao
+    --
+    + {static} create(equipamentoId: Long, dados: Map): Atracao
+    + {static} findOneById(id: Long): Atracao
+    + {static} update(id: Long, dados: Map): Atracao
+    + {static} inactivateById(id: Long): Atracao
+    + getMissingData(): String [*]
+    + updateVisibility(): EnumEstadoPublicacao
   }
 
   class Oferta {
@@ -90,26 +139,57 @@ package "Conteúdo administrativo" {
     - inicioValidade: Date
     - fimValidade: Date
     - estado: EnumEstadoPublicacao
+    --
+    + {static} create(estabelecimentoId: Long, dados: Map): Oferta
+    + {static} findOneById(id: Long): Oferta
+    + {static} update(id: Long, dados: Map): Oferta
+    + {static} inactivateById(id: Long): Oferta
+    + {static} expireOverdue(dataReferencia: Date): Integer
+    + isValidAt(data: Date): Boolean
+    + getMissingData(): String [*]
+    + updateVisibility(): EnumEstadoPublicacao
   }
 }
 
-package "Acesso e auditoria" {
-  class AbcAdministrador {
+package "Acesso e auditoria" #FFF3E0 {
+  abstract class AbcAdministrador {
     - id: Long
     - nome: String
     - email: String
     - senhaHash: String
     - ativo: Boolean
+    --
+    + {static} findOneById(id: Long): AbcAdministrador
+    + {static} findOneByEmail(email: String): AbcAdministrador
+    + {static} getAuthenticated(email: String, senha: String): AbcAdministrador
+    - {static} hashPassword(senha: String): String
+    - {static} comparePassword(senhaInformada: String, senhaHash: String): Boolean
+    + {abstract} can(acao: String, recurso: Object [0..1]): Boolean
   }
 
-  class AdministradorPlataforma
-  class AdministradorEquipamento
-  class AdministradorEstabelecimento
+  class AdministradorPlataforma {
+    + can(acao: String, recurso: Object [0..1]): Boolean
+  }
+
+  class AdministradorEquipamento {
+    + can(acao: String, recurso: Object [0..1]): Boolean
+    + getEquipamento(): EquipamentoCultural
+  }
+
+  class AdministradorEstabelecimento {
+    + can(acao: String, recurso: Object [0..1]): Boolean
+    + findAllEstabelecimentos(): EstabelecimentoGastronomico [*]
+  }
 
   class Sessao {
     - token: String
     - inicio: DateTime
     - expiraEm: DateTime
+    --
+    + {static} create(administradorId: Long): Sessao
+    + {static} findOneValidByToken(token: String): Sessao
+    + {static} renew(sessaoId: Long): Sessao
+    + {static} expireById(sessaoId: Long): Sessao
   }
 
   class RegistroAuditoria {
@@ -119,24 +199,27 @@ package "Acesso e auditoria" {
     - recursoAfetado: String
     - idRecurso: Long
     - conteudoAnterior: String [0..1]
+    --
+    + {static} create(administradorId: Long, tipoAcao: EnumTipoAcao, recursoAfetado: String, idRecurso: Long, conteudoAnterior: String [0..1]): RegistroAuditoria
+    + {static} findAllByRecurso(recursoAfetado: String, idRecurso: Long): RegistroAuditoria [*]
   }
 }
 
-class EnumEstadoPublicacao {
+class EnumEstadoPublicacao #EEEEEE {
   PENDENTE
   PUBLICADO
   INATIVO
   ARQUIVADO
 }
 
-class EnumTipoAcao {
+class EnumTipoAcao #EEEEEE {
   CRIACAO
   EDICAO
   REMOCAO
   ASSOCIACAO
 }
 
-class EnumFormatoAtendimento {
+class EnumFormatoAtendimento #EEEEEE {
   MESA_COM_GARCOM
   SELF_SERVICE
   RODIZIO
@@ -164,10 +247,8 @@ AbcAdministrador <|-- AdministradorEquipamento
 AbcAdministrador <|-- AdministradorEstabelecimento
 
 AdministradorEquipamento "1" -- "1" EquipamentoCultural : administra >
-AdministradorEstabelecimento "1" -- "1" EstabelecimentoGastronomico : administra >
+AdministradorEstabelecimento "1" -- "1..*" EstabelecimentoGastronomico : administra >
 AbcAdministrador "1" -- "0..*" Sessao : inicia >
 AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 
-CatalogoRegional ..> AbcLocal : consulta
-CatalogoRegional ..> Evento : consulta
 @enduml
