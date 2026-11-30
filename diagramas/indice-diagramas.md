@@ -32,6 +32,14 @@ Os diagramas estão organizados pelo número do caso de uso.
 - [Código PlantUML](diagramas/codigo/atividade-uc-038)
 - [Arquivo PlantUML editável](../docs/diagramas/atividade-uc-038.puml)
 
+## Atividade — UC-039
+
+![Diagrama de atividades do UC-039](../docs/diagramas/atividade-uc-039.png)
+
+**ACT02** · Autor: Alan · Revisor: Gabriel. Mostra o cadastro de uma atração pelo administrador do equipamento: autenticação (UC-038), verificação do vínculo com o equipamento (E1), preenchimento e validação dos dados (E2 volta ao preenchimento; A2 cancela) e a decisão de publicar ou manter a atração pendente conforme os dados mínimos e o equipamento ativo (A1), sempre com registro na auditoria.
+
+- [Código PlantUML](diagramas/codigo/atividade-uc-039)
+
 ## Atividade — UC-045
 
 ![Diagrama de atividades do UC-045](../docs/diagramas/atividade-uc-045.svg)
