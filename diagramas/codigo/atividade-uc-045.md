@@ -1,56 +1,87 @@
-```text
-%%{init: {"theme":"neutral","flowchart":{"curve":"basis","htmlLabels":true}}}%%
-flowchart TD
-    I((Início)) --> A1["Administrador: solicita o<br/>gerenciamento de ofertas"]
-    A1 --> S1["Sistema: executa UC-038<br/>para autenticar o administrador"]
-    S1 --> D1{"Autenticação<br/>concluída?"}
-    D1 -- "Não" --> F0((Fim sem alteração))
+~~~text
+@startuml
+title ACT — Editar oferta (UC-045)
+caption Autor: Neto | Revisor: Alan | Rascunho para validação em call da equipe
 
-    D1 -- "Sim" --> S2["Sistema: lista as ofertas<br/>do escopo autorizado"]
-    S2 --> A2["Administrador: seleciona uma oferta"]
-    A2 --> S3["Sistema: verifica o vínculo da oferta<br/>com o estabelecimento administrado"]
-    S3 --> D2{"Oferta pertence<br/>ao escopo?"}
-    D2 -- "Não" --> E1["E1 — Sistema nega a edição"]
-    E1 --> F0
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #92400E
+  StartColor #0F172A
+  EndColor #0F172A
+}
 
-    D2 -- "Sim" --> S4["Sistema: apresenta os dados atuais"]
-    S4 --> A3["Administrador: altera os dados"]
-    A3 --> D3{"Confirmar<br/>a edição?"}
-    D3 -- "Não" --> ALT2["A2 — Sistema encerra o fluxo<br/>sem alterar a oferta"]
-    ALT2 --> F0
+|Administrador do estabelecimento|
+start
+:Solicitar o gerenciamento de ofertas;
 
-    D3 -- "Sim" --> S5["Sistema: valida os dados informados<br/>e os dados mínimos da oferta"]
-    S5 --> D4{"Dados válidos<br/>e completos?"}
-    D4 -- "Não" --> E2["E2 — Sistema identifica os campos<br/>que precisam de correção"]
-    E2 --> A3
+|Sistema Cariri Cultural|
+:Incluir UC-038 para confirmar a sessão\nadministrativa (RN-023);
 
-    D4 -- "Sim" --> D5{"Estabelecimento<br/>vinculado está ativo?"}
-    D5 -- "Sim" --> S6["Sistema: prepara a oferta<br/>com visibilidade permitida"]
-    D5 -- "Não" --> ALT1["A1 — Sistema mantém a oferta no estado PENDENTE<br/>e informa a dependência de vínculo válido"]
-    S6 --> S7["Sistema: tenta salvar a alteração"]
-    ALT1 --> S7
+if (Sessão administrativa autorizada?) then (sim)
+else (não)
+  :Encerrar sem alterar ofertas (UC-038);
+  stop
+endif
 
-    S7 --> D6{"Salvamento<br/>concluído?"}
-    D6 -- "Não" --> E3["E3 — Sistema mantém os dados anteriores,<br/>informa a falha e permite nova tentativa"]
-    E3 --> D7{"Tentar<br/>novamente?"}
-    D7 -- "Sim" --> S7
-    D7 -- "Não" --> F0
+:Listar as ofertas do escopo autorizado;
 
-    D6 -- "Sim" --> S8["Sistema: preserva o conteúdo anterior<br/>e registra a auditoria"]
-    S8 --> F1((Oferta atualizada))
+|Administrador do estabelecimento|
+:Selecionar uma oferta;
 
-    classDef actor fill:#ede9fe,stroke:#6d28d9,color:#2e1065,stroke-width:1.5px;
-    classDef system fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:1.5px;
-    classDef decision fill:#fef3c7,stroke:#d97706,color:#451a03,stroke-width:1.5px;
-    classDef exception fill:#fee2e2,stroke:#dc2626,color:#450a0a,stroke-width:1.5px;
-    classDef alternative fill:#fef9c3,stroke:#ca8a04,color:#422006,stroke-width:1.5px;
-    classDef success fill:#dcfce7,stroke:#16a34a,color:#052e16,stroke-width:1.5px;
+|Sistema Cariri Cultural|
+:Localizar a oferta e verificar o vínculo com\no estabelecimento administrado (RN-066, RN-071);
 
-    class A1,A2,A3 actor;
-    class S1,S2,S3,S4,S5,S6,S7,S8 system;
-    class D1,D2,D3,D4,D5,D6,D7 decision;
-    class E1,E2,E3 exception;
-    class ALT1,ALT2 alternative;
-    class F0 exception;
-    class F1 success;
-```
+if (Oferta pertence ao escopo?) then (sim)
+  :Apresentar os dados atuais;
+else (não)
+  :Negar a edição (E1);
+  stop
+endif
+
+|Administrador do estabelecimento|
+:Alterar os dados da oferta;
+
+if (Confirmar a edição?) then (sim)
+else (não)
+  |Sistema Cariri Cultural|
+  :Encerrar sem alterar a oferta (A2);
+  stop
+endif
+
+|Sistema Cariri Cultural|
+:Validar os dados informados\ne os dados mínimos da oferta;
+
+if (Dados válidos e completos?) then (sim)
+else (não)
+  :Identificar os campos que precisam\nde correção e não salvar (E2);
+  stop
+endif
+
+if (Estabelecimento vinculado está ativo?) then (sim)
+  :Atualizar a visibilidade da oferta;
+else (não)
+  :Manter a oferta no estado PENDENTE\ne informar a dependência do vínculo (A1);
+endif
+
+:Salvar a alteração;
+
+if (Salvamento concluído?) then (sim)
+  :Preservar o conteúdo anterior e registrar\na operação de auditoria (RN-075, RN-076);
+else (não)
+  :Manter os dados anteriores, informar a falha\ne permitir nova tentativa (E3);
+  stop
+endif
+
+:Apresentar a confirmação da atualização;
+stop
+
+legend bottom
+  Fluxos cobertos: principal, A1 (estabelecimento inativo),
+  A2 (cancelamento), E1 (fora do escopo), E2 (dados inválidos)
+  e E3 (falha ao salvar).
+endlegend
+@enduml
+~~~

@@ -1,41 +1,64 @@
-```text
-%%{init: {"theme":"neutral","flowchart":{"curve":"basis","htmlLabels":true}}}%%
-flowchart TD
-    I((Início)) --> A1["Administrador: solicita acesso<br/>à área administrativa"]
-    A1 --> S1["Sistema: solicita as credenciais"]
-    S1 --> A2["Administrador: informa<br/>as credenciais"]
-    A2 --> S2["Sistema: valida as credenciais"]
-    S2 --> D1{"Credenciais<br/>válidas?"}
+~~~text
+@startuml
+title ACT — Autenticar administrador (UC-038)
+caption Autor: Neto | Revisor: Alan | Rascunho para validação em call da equipe
 
-    D1 -- "Não" --> E1["E1 — Sistema informa que a autenticação<br/>não foi concluída e permite nova tentativa"]
-    E1 --> S1
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #92400E
+  StartColor #0F172A
+  EndColor #0F172A
+}
 
-    D1 -- "Sim" --> S3["Sistema: verifica o estado da conta"]
-    S3 --> D2{"Conta ativa?"}
-    D2 -- "Não" --> E2["E2 — Sistema nega o acesso e orienta<br/>procurar o responsável pela plataforma"]
-    E2 --> F1((Fim sem sessão))
+|Administrador|
+start
+:Solicitar acesso à área administrativa;
 
-    D2 -- "Sim" --> S4["Sistema: identifica o perfil administrativo<br/>e os locais vinculados"]
-    S4 --> D3{"O perfil exige<br/>vínculo com local?"}
-    D3 -- "Não" --> S5["Sistema: define as permissões<br/>do perfil administrativo"]
-    D3 -- "Sim" --> D4{"Existe vínculo<br/>administrativo válido?"}
-    D4 -- "Sim" --> S6["Sistema: define as permissões<br/>do perfil e do local vinculado"]
-    D4 -- "Não" --> E3["E3 — Sistema nega o acesso e orienta<br/>procurar o administrador da plataforma"]
+|Sistema Cariri Cultural|
+:Solicitar as credenciais;
 
-    S5 --> S7["Sistema: inicia a sessão<br/>com as permissões autorizadas"]
-    S6 --> S7
-    E3 --> F1
-    S7 --> F2((Sessão iniciada))
+|Administrador|
+:Informar e-mail e senha;
 
-    classDef actor fill:#ede9fe,stroke:#6d28d9,color:#2e1065,stroke-width:1.5px;
-    classDef system fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:1.5px;
-    classDef decision fill:#fef3c7,stroke:#d97706,color:#451a03,stroke-width:1.5px;
-    classDef exception fill:#fee2e2,stroke:#dc2626,color:#450a0a,stroke-width:1.5px;
-    classDef success fill:#dcfce7,stroke:#16a34a,color:#052e16,stroke-width:1.5px;
+|Sistema Cariri Cultural|
+:Validar as credenciais;
 
-    class A1,A2 actor;
-    class S1,S2,S3,S4,S5,S6,S7 system;
-    class D1,D2,D3,D4 decision;
-    class E1,E2,E3,F1 exception;
-    class F2 success;
-```
+if (Credenciais válidas?) then (sim)
+  :Verificar o estado da conta;
+else (não)
+  :Informar que a autenticação não foi concluída\ne permitir nova tentativa (E1);
+  stop
+endif
+
+if (Conta ativa?) then (sim)
+  :Identificar o perfil administrativo\ne os locais vinculados;
+else (não)
+  :Negar o acesso e orientar contato com\no responsável pela plataforma (E2);
+  stop
+endif
+
+if (O perfil exige vínculo com local?) then (sim)
+  if (Existe vínculo administrativo válido?) then (sim)
+    :Definir as permissões do perfil\ne do local vinculado;
+  else (não)
+    :Negar o acesso e orientar contato com\no administrador da plataforma (E3);
+    stop
+  endif
+else (não)
+  :Definir as permissões do perfil administrativo;
+endif
+
+:Criar a sessão com as permissões autorizadas;
+:Liberar a área administrativa;
+stop
+
+legend bottom
+  Fluxos cobertos: principal, E1 (credenciais inválidas),
+  E2 (conta inativa) e E3 (ausência de vínculo obrigatório).
+  A call deve confirmar decisões e eventuais ajustes antes da aprovação.
+endlegend
+@enduml
+~~~

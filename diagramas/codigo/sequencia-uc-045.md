@@ -1,67 +1,66 @@
-```text
-%%{init: {"theme":"neutral","themeVariables":{"fontFamily":"Arial","fontSize":"18px"},"sequence":{"useMaxWidth":true,"wrap":true,"mirrorActors":false,"actorMargin":65,"width":185,"height":65,"messageMargin":38,"noteMargin":12}}}%%
-sequenceDiagram
-    actor ADM as Admin. do estabelecimento
-    participant UI as Tela de ofertas
-    participant CTRL as Controle de ofertas
-    participant REP as Repositório
-    participant AUD as Auditoria
+~~~text
+@startuml
+title SEQ04 — Editar oferta (UC-045)
+caption Autor: Neto | Revisor: Alan | Operações alinhadas ao diagrama de classes v1
 
-    ADM->>UI: Acessar gerenciamento
-    UI->>CTRL: Confirmar sessão pelo UC-038
-    CTRL-->>UI: Situação da sessão
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantBorderColor #334155
+  LifeLineBorderColor #64748B
+  ArrowColor #334155
+  GroupBorderColor #64748B
+  GroupBackgroundColor #F8FAFC
+}
 
-    break Sessão não autorizada
-        UI-->>ADM: Informar falha de autenticação
+actor "Administrador do estabelecimento" as admin
+participant Sessao as sessao
+participant AdministradorEstabelecimento as administrador
+participant Oferta as oferta
+participant RegistroAuditoria as auditoria
+
+admin -> sessao : findOneValidByToken(token)
+
+alt sessão inválida ou expirada
+  sessao --> admin : sessaoInvalida()
+else sessão autorizada
+  sessao --> admin : sessao(administradorId)
+  admin -> administrador : can(EDITAR_OFERTA, ofertaId)
+
+  alt oferta fora do escopo (E1 / RN-066)
+    administrador --> admin : operacaoNegada()
+  else oferta autorizada
+    administrador --> admin : operacaoAutorizada()
+    admin -> oferta : findOneById(ofertaId)
+    oferta --> admin : ofertaAtual
+    admin -> oferta : update(ofertaId, dados)
+
+    alt dados inválidos ou incompletos (E2)
+      oferta --> admin : dadosInvalidos(campos)
+    else dados válidos
+      oferta -> oferta : updateVisibility()
+
+      alt estabelecimento inativo (A1 / RN-071)
+        oferta --> admin : ofertaAtualizada(PENDENTE)
+      else estabelecimento ativo
+        oferta --> admin : ofertaAtualizada(estado)
+      end
+
+      alt falha ao salvar (E3)
+        oferta --> admin : atualizacaoFalhou()
+      else alteração salva
+        oferta -> auditoria : create(administradorId, EDICAO,\n"Oferta", ofertaId, conteudoAnterior)
+        auditoria --> oferta : registroConfirmado()
+        oferta --> admin : atualizacaoConfirmada(ofertaId, estado)
+      end
     end
+  end
+end
 
-    CTRL->>REP: Listar ofertas autorizadas
-    REP-->>CTRL: Lista de ofertas
-    CTRL-->>UI: Exibir ofertas
-    UI-->>ADM: Apresentar lista
-
-    ADM->>UI: Selecionar oferta
-    UI->>CTRL: Consultar oferta
-    CTRL->>REP: Buscar oferta
-    REP-->>CTRL: Oferta e vínculo
-    CTRL->>CTRL: Verificar escopo
-
-    break Oferta inexistente ou não autorizada
-        CTRL-->>UI: Negar edição
-        UI-->>ADM: Informar operação não permitida
-    end
-
-    CTRL-->>UI: Enviar dados atuais
-    UI-->>ADM: Exibir formulário
-    ADM->>UI: Alterar dados
-
-    alt Edição cancelada
-        UI-->>ADM: Encerrar sem alterações
-    else Edição confirmada
-        UI->>CTRL: Salvar novos dados
-        CTRL->>CTRL: Preservar estado anterior
-        CTRL->>CTRL: Validar alterações e dados mínimos
-
-        break Dados inválidos
-            CTRL-->>UI: Informar campos incorretos
-            UI-->>ADM: Solicitar correção
-        end
-
-        opt Estabelecimento inativo
-            CTRL->>CTRL: Definir estado PENDENTE
-        end
-
-        CTRL->>AUD: Preparar registro da edição
-        AUD-->>CTRL: Registro de auditoria
-        CTRL->>REP: Salvar oferta e auditoria
-        REP-->>CTRL: Resultado da persistência
-
-        alt Falha ao salvar
-            CTRL-->>UI: Manter dados anteriores
-            UI-->>ADM: Informar falha e permitir nova tentativa
-        else Alteração salva
-            CTRL-->>UI: Confirmar edição
-            UI-->>ADM: Informar atualização concluída
-        end
-    end
-```
+note over administrador, auditoria
+  Sessao.findOneValidByToken, can, Oferta.findOneById, Oferta.update,
+  Oferta.updateVisibility e RegistroAuditoria.create constam no
+  diagrama de classes v1 e na matriz de operações de SEQ04.
+end note
+@enduml
+~~~

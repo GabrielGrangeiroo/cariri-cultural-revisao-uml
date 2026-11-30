@@ -18,10 +18,12 @@ Os diagramas estão organizados pelo número do caso de uso.
 
 ![Diagrama de sequência do UC-038](../docs/diagramas/sequencia-uc-038.svg)
 
-- [Código Mermaid](diagramas/codigo/sequencia-uc-038)
+- [Código PlantUML](diagramas/codigo/sequencia-uc-038)
+- [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-038.puml)
 
 ## Sequência — UC-045
 
 ![Diagrama de sequência do UC-045](../docs/diagramas/sequencia-uc-045.svg)
 
-- [Código Mermaid](diagramas/codigo/sequencia-uc-045)
+- [Código PlantUML](diagramas/codigo/sequencia-uc-045)
+- [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-045.puml)

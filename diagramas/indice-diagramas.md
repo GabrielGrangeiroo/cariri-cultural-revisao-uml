@@ -29,19 +29,22 @@ Os diagramas estão organizados pelo número do caso de uso.
 
 ![Diagrama de atividades do UC-038](../docs/diagramas/atividade-uc-038.svg)
 
-- [Código Mermaid](diagramas/codigo/atividade-uc-038)
+- [Código PlantUML](diagramas/codigo/atividade-uc-038)
+- [Arquivo PlantUML editável](../docs/diagramas/atividade-uc-038.puml)
 
 ## Atividade — UC-045
 
 ![Diagrama de atividades do UC-045](../docs/diagramas/atividade-uc-045.svg)
 
-- [Código Mermaid](diagramas/codigo/atividade-uc-045)
+- [Código PlantUML](diagramas/codigo/atividade-uc-045)
+- [Arquivo PlantUML editável](../docs/diagramas/atividade-uc-045.puml)
 
 ## Atividade — UC-046
 
 ![Diagrama de atividades do UC-046](../docs/diagramas/atividade-uc-046.svg)
 
-- [Código Mermaid](diagramas/codigo/atividade-uc-046)
+- [Código PlantUML](diagramas/codigo/atividade-uc-046)
+- [Arquivo PlantUML editável](../docs/diagramas/atividade-uc-046.puml)
 
 ## Atividade — UC-069
 

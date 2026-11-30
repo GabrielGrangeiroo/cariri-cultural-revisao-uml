@@ -1,42 +1,47 @@
-```text
-%%{init: {"theme":"neutral","themeVariables":{"fontFamily":"Arial","fontSize":"18px"},"sequence":{"useMaxWidth":true,"wrap":false,"mirrorActors":false,"actorMargin":75,"width":190,"height":65,"messageMargin":42,"noteMargin":12}}}%%
-sequenceDiagram
-    actor ADM as Administrador
-    participant UI as Tela de login
-    participant AUT as Serviço de autenticação
-    participant REP as Repositório de administradores
-    participant SES as Sessao
+~~~text
+@startuml
+title SEQ03 — Autenticar administrador (UC-038)
+caption Autor: Neto | Revisor: Alan | Operações alinhadas ao diagrama de classes v1
 
-    ADM->>UI: Solicitar acesso administrativo
-    UI-->>ADM: Solicitar credenciais
-    ADM->>UI: Informar e-mail e senha
-    UI->>AUT: Autenticar credenciais
-    AUT->>REP: Consultar conta por e-mail
-    REP-->>AUT: Conta, perfil e vínculos
-    AUT->>AUT: Validar senha
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantBorderColor #334155
+  LifeLineBorderColor #64748B
+  ArrowColor #334155
+  GroupBorderColor #64748B
+  GroupBackgroundColor #F8FAFC
+}
 
-    alt Credenciais inválidas
-        AUT-->>UI: Autenticação recusada
-        UI-->>ADM: Informar erro e permitir nova tentativa
-    else Credenciais válidas
-        AUT->>AUT: Verificar estado da conta
+actor Administrador as admin
+participant AbcAdministrador as administrador
+participant Sessao as sessao
 
-        alt Conta inativa
-            AUT-->>UI: Acesso negado
-            UI-->>ADM: Orientar contato com a plataforma
-        else Conta ativa
-            AUT->>AUT: Verificar vínculo quando exigido
+admin -> administrador : getAuthenticated(email, senha)
 
-            alt Administrador de local sem vínculo
-                AUT-->>UI: Negar acesso por ausência de vínculo
-                UI-->>ADM: Orientar contato com a plataforma
-            else Plataforma ou vínculo válido
-                AUT->>AUT: Definir permissões autorizadas
-                AUT->>SES: Criar sessão autorizada
-                SES-->>AUT: Sessão criada
-                AUT-->>UI: Autenticação concluída
-                UI-->>ADM: Liberar área administrativa
-            end
-        end
+alt credenciais inválidas (E1)
+  administrador --> admin : autenticacaoNegada()
+else credenciais válidas
+  administrador -> administrador : verificarContaAtiva()
+
+  alt conta inativa (E2)
+    administrador --> admin : acessoNegado(CONTA_INATIVA)
+  else conta ativa
+    administrador -> administrador : can(ACESSAR_AREA_ADMINISTRATIVA, recurso)
+
+    alt vínculo obrigatório ausente (E3)
+      administrador --> admin : acessoNegado(VINCULO_AUSENTE)
+    else acesso autorizado
+      administrador -> sessao : create(administradorId)
+      sessao --> administrador : sessao(token, expiraEm)
+      administrador --> admin : autenticacaoConfirmada(sessao, permissoes)
     end
-```
+  end
+end
+
+note over administrador, sessao
+  getAuthenticated, can e Sessao.create constam no diagrama de classes v1.
+  verificarContaAtiva e os retornos devem ser confirmados na call e na #10.
+end note
+@enduml
+~~~
