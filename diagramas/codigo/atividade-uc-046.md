@@ -1,7 +1,6 @@
 ~~~text
 @startuml
 title ACT — Remover oferta (UC-046)
-caption Autor: Neto | Revisor: Alan | Rascunho para validação em call da equipe
 
 skinparam shadowing false
 skinparam activity {
