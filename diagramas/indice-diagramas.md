@@ -5,4 +5,7 @@
 ![Diagrama de atividades do UC-004](../docs/diagramas/Diagrma de Atividades - UC04.svg)
 
 ## Atividade — UC-005
-![Diagrama de atividades do UC-004](../docs/diagramas/Diagrma de Atividades - UC05.svg)
+![Diagrama de atividades do UC-005](../docs/diagramas/Diagrma de Atividades - UC05.svg)
+
+## Atividade — UC-006
+![Diagrama de atividades do UC-006](../docs/diagramas/Diagrma de Atividades - UC06.svg)
