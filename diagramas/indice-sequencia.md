@@ -6,13 +6,19 @@ Os diagramas estão organizados pelo número do caso de uso.
 
 ![Diagrama de sequência do UC-006](../docs/diagramas/sequencia-uc-006.png)
 
+**SEQ08** · Autor: Gabriel · Revisor: Cícero. Consulta apenas locais publicados com `AbcLocal.findOnePublishedById`, calcula o estado aberto/fechado com `AbcLocal.isOpenAt` e `HorarioFuncionamento.covers`, e devolve o perfil consolidado com procedência, mídias e alerta quando os dados sensíveis estiverem desatualizados.
+
 - [Código PlantUML](diagramas/codigo/sequencia-uc-006)
+- [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-006.puml)
 
 ## Sequência — UC-034
 
 ![Diagrama de sequência do UC-034](../docs/diagramas/sequencia-uc-034.png)
 
+**SEQ07** · Autor: Gabriel · Revisor: Cícero. Valida a sessão com `Sessao.findOneValidByToken`, verifica permissão com `AdministradorPlataforma.can`, evita duplicidade com `EquipamentoCultural.validateUniqueNome`, cria com `EquipamentoCultural.create`, define a publicação com o método herdado `AbcLocal.publish` e registra a criação com `RegistroAuditoria.create`.
+
 - [Código PlantUML](diagramas/codigo/sequencia-uc-034)
+- [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-034.puml)
 
 ## Sequência — UC-038
 

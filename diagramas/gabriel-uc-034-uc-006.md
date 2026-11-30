@@ -46,7 +46,7 @@ A sequência cobre localização do cadastro, condição de publicação, proced
 
 ## Decisões pendentes da call
 
-- Confirmar ou editar os nomes de operações propostos em SEQ07 e SEQ08 e incorporá-los ao diagrama de classes da issue #10.
+- SEQ07 e SEQ08 já utilizam as classes e os métodos publicados no CLS01 da issue #10.
 - Decidir se o estado ARQUIVADO, presente em `EnumEstadoPublicacao`, entra no ST03.
 - Decidir se UC-071 continua como caso de uso independente ou se a procedência permanece como operação interna de UC-006.
 - Registrar data, participantes, decisões e justificativas nas issues #15, #18, #22 e #28.

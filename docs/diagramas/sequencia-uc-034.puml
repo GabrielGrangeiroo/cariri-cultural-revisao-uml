@@ -11,40 +11,56 @@ skinparam sequence {
   GroupBorderColor #64748B
   GroupBackgroundColor #F8FAFC
 }
+hide footbox
 
-actor "Administrador da plataforma" as admin
+actor "Administrador da plataforma" as ator
 participant Sessao as sessao
-participant CatalogoRegional as catalogo
+participant AdministradorPlataforma as adm
 participant EquipamentoCultural as equipamento
 participant RegistroAuditoria as auditoria
 
-admin -> sessao : confirmarAutorizacao()
+ator -> sessao : findOneValidByToken(token)
+activate sessao
 
-alt sessão inválida ou expirada (E1)
-  sessao --> admin : autorizacaoNegada()
-else sessão autorizada
-  sessao --> admin : autorizacaoConfirmada(administradorId)
-  admin -> catalogo : cadastrarEquipamento(dados, administradorId)
-  catalogo -> catalogo : validarDadosMinimos(dados)
-  catalogo -> catalogo : identificarPendencias(dados)
-  catalogo -> catalogo : verificarDuplicidade(dados)
+alt sessão inexistente ou expirada (E1 / RN-023)
+  sessao --> ator : null
+  deactivate sessao
+  ref over ator, sessao : UC-038 Autenticar administrador
+else sessão válida
+  sessao --> ator : sessao (administradorId)
+  deactivate sessao
 
-  alt cadastro duplicado (A2 / RN-095)
-    catalogo --> admin : cadastroExistente(equipamentoId)\n[prosseguir no UC-035]
-  else novo equipamento
-    create equipamento
-    catalogo -> equipamento : criar(dados)
+  ator -> adm : can("create:equipamento", null)
+  activate adm
+  adm --> ator : autorizado: Boolean
+  deactivate adm
 
-    alt dados mínimos completos (RN-068)
-      catalogo -> equipamento : definirEstado(PUBLICADO)
-    else dados mínimos pendentes (A1 / RN-068)
-      catalogo -> equipamento : definirEstado(PENDENTE)
+  alt perfil sem permissão administrativa (E1 / RN-023)
+    adm --> ator : cadastro negado
+  else perfil autorizado
+    ator -> equipamento : validateUniqueNome(nome, cidade)
+    activate equipamento
+
+    alt equipamento já cadastrado (A2 / RN-095)
+      equipamento --> ator : ValidationError(cadastro existente)\n[prosseguir no UC-035]
+    else cadastro único
+      ator -> equipamento : create(dados)
+      equipamento -> equipamento : publish()
+
+      alt dados mínimos completos (RN-068)
+        equipamento -> equipamento : estado = PUBLICADO
+      else dados mínimos pendentes (A1 / RN-068)
+        equipamento -> equipamento : estado = PENDENTE
+      end
+
+      equipamento -> auditoria : create(administradorId, CRIACAO,\n"EquipamentoCultural", equipamento.id)
+      activate auditoria
+      auditoria --> equipamento : registro
+      deactivate auditoria
+
+      equipamento --> ator : equipamento (id, estado e pendências)
     end
-
-    catalogo -> auditoria : registrarCriacao(administradorId, equipamentoId)
-    auditoria --> catalogo : registroConfirmado()
-    catalogo --> admin : cadastroConfirmado(equipamentoId, estado, pendencias)
+    deactivate equipamento
   end
 end
-
 @enduml

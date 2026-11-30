@@ -11,41 +11,42 @@ skinparam sequence {
   GroupBorderColor #64748B
   GroupBackgroundColor #F8FAFC
 }
+hide footbox
 
 actor Visitante as visitante
-participant CatalogoRegional as catalogo
 participant AbcLocal as local
 participant HorarioFuncionamento as horario
-participant Imagem as imagem
 
-visitante -> catalogo : consultarPerfil(localId, dataHora)
-catalogo -> local : localizar(localId)
-local --> catalogo : local
-catalogo -> local : atendeCondicoesPublicacao()
+visitante -> local : findOnePublishedById(localId)
+activate local
 
-alt cadastro não publicável (E1 / RN-068)
-  local --> catalogo : falso
-  catalogo --> visitante : perfilIndisponivel()
-else cadastro publicável
-  local --> catalogo : verdadeiro
-  catalogo -> local : identificarProcedencia()
-  local --> catalogo : fonteEDataVerificacao
-  catalogo -> local : obterDadosConsolidados()
-  local -> horario : calcularStatus(dataHora)
-  horario --> local : statusAtual\n[considera horário excepcional (A1)]
-  local -> imagem : listarDisponiveis()
-  imagem --> local : midiasDisponiveis
-  local --> catalogo : perfilConsolidado
-  catalogo --> visitante : exibirPerfil(perfilConsolidado)
+alt local inexistente ou não publicado (E1 / RN-068)
+  local --> visitante : null (perfil indisponível)
+else local publicado
+  local -> local : isOpenAt(dataHora)
+  activate local
+
+  loop horários regulares e excepcionais (A1 / RN-021)
+    local -> horario : covers(dataHora)
+    activate horario
+    horario --> local : cobreDataHora: Boolean
+    deactivate horario
+  end
+
+  local --> local : aberto: Boolean
+  deactivate local
+
+  alt fonte ou data de verificação ausente/desatualizada (E2)
+    local --> visitante : perfil(local, aberto,\nalerta de procedência)
+  else procedência verificada
+    local --> visitante : perfil(local, aberto)
+  end
 end
+deactivate local
 
-note over catalogo, local
-  A identificação da procedência é representada como operação interna.
+note over visitante, local
+  O perfil devolvido contém os dados consolidados, fonte,
+  data da última verificação e mídias associadas ao local.
+  Uma mídia indisponível não impede as demais informações (E3).
 end note
-
-note over catalogo, imagem
-  Falha de uma mídia não impede a exibição das demais mídias
-  e do conteúdo textual (E3). A2 e A3 começam após o fluxo principal.
-end note
-
 @enduml
