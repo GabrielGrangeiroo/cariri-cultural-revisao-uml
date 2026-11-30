@@ -9,6 +9,7 @@ Equipe 2 (Grupo 02): Alan, Cícero, Neto e Gabriel.
 - [Diagrama de classes v1 (protótipo)](classes/diagrama-de-classes)
 - [Diagramas de atividades base (IHC)](atividades/base-ihc)
 - [Diagramas de atividades e sequência — UC-038, UC-045 e UC-046](diagramas/uc-038-uc-045-uc-046)
+- [Diagramas ACT04, ST03, SEQ07 e SEQ08 — Gabriel](diagramas/gabriel-uc-034-uc-006)
 - [Regras de negócio (IHC)](referencias-ihc/business-rules)
 - [Regras de negócio priorizadas (IHC)](referencias-ihc/priorizated-br)
 - [Requisitos funcionais priorizados (IHC)](referencias-ihc/priorizated-fr)
