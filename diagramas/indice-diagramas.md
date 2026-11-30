@@ -1,9 +1,9 @@
-# Diagramas de Atividade
-*Os diagramas abaixo, foram modelados em:* **[Link para o Lucidchart (Somente Comentário)](https://lucid.app/lucidchart/a0988134-e9a6-4a5f-bc28-76d14ac6e03a/edit?viewport_loc=-828%2C75%2C4302%2C3009%2C0_0&invitationId=inv_dbee2ad8-0e27-4ec3-8fe7-8f6db7d3ab2)**
+# Diagramas de atividades
 
-## Diagramas de Gabriel — UC-034, UC-006 e Equipamento Cultural
+Os diagramas estão organizados pelo número do caso de uso.
 
-[ACT04, ST03, SEQ07 e SEQ08 com códigos editáveis](diagramas/gabriel-uc-034-uc-006)
+- [Material-base de atividades da wiki de IHC](atividades/base-ihc)
+- [Lucidchart utilizado pela equipe (somente comentário)](https://lucid.app/lucidchart/a0988134-e9a6-4a5f-bc28-76d14ac6e03a/edit?viewport_loc=-828%2C75%2C4302%2C3009%2C0_0&invitationId=inv_dbee2ad8-0e27-4ec3-8fe7-8f6db7d3ab2)
 
 ## Atividade — UC-004
 ![Diagrama de atividades do UC-004](../docs/diagramas/Diagrma de Atividades - UC04.svg)
@@ -15,7 +15,32 @@
 ![Diagrama de atividades do UC-006](../docs/diagramas/Diagrma de Atividades - UC06.svg)
 
 ## Atividade — UC-033
-![Diagrama de atividades do UC-006](../docs/diagramas/Diagrma de Atividades - UC33.svg)
+![Diagrama de atividades do UC-033](../docs/diagramas/Diagrma de Atividades - UC33.svg)
+
+## Atividade — UC-034
+
+![Diagrama de atividades do UC-034](../docs/diagramas/atividade-uc-034.png)
+
+- [Código PlantUML](diagramas/codigo/atividade-uc-034)
+
+## Atividade — UC-038
+
+![Diagrama de atividades do UC-038](../docs/diagramas/atividade-uc-038.svg)
+
+- [Código Mermaid](diagramas/codigo/atividade-uc-038)
+
+## Atividade — UC-045
+
+![Diagrama de atividades do UC-045](../docs/diagramas/atividade-uc-045.svg)
+
+- [Código Mermaid](diagramas/codigo/atividade-uc-045)
+
+## Atividade — UC-046
+
+![Diagrama de atividades do UC-046](../docs/diagramas/atividade-uc-046.svg)
+
+- [Código Mermaid](diagramas/codigo/atividade-uc-046)
 
 ## Atividade — UC-069
+
 ![Diagrama de atividades do UC-069](../docs/diagramas/Diagrma de Atividades - UC69.svg)
