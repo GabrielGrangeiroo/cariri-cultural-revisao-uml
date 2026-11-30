@@ -15,7 +15,9 @@ Os diagramas estão organizados pelo número do caso de uso.
 ![Diagrama de atividades do UC-006](../docs/diagramas/Diagrma de Atividades - UC06.svg)
 
 ## Atividade — UC-033
-![Diagrama de atividades do UC-033](../docs/diagramas/Diagrma de Atividades - UC33.svg)
+![Diagrama de atividades do UC-033](../docs/diagramas/atividade-uc-033.svg)
+
+> **Ajuste (Alan, 30/11):** o diagrama foi refeito em PlantUML ([fonte `.puml`](../docs/diagramas/atividade-uc-033.puml)) para acompanhar a revisão do [UC-033](casos-de-uso/UC-033). O ator passou a ser o **Visitante**, saiu a verificação de login e entrou o novo A1 (copiar o link quando o dispositivo não oferece compartilhamento por aplicativo). O layout e as cores seguem o original do Cícero no Lucidchart, que não foi alterado.
 
 ## Atividade — UC-034
 
