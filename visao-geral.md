@@ -1,49 +1,63 @@
-# Visão geral do Cariri Cultural
+# Cariri Cultural
 
-> **Status da issue #2 — verificação pendente**
->
-> - [ ] Cícero revisar o texto e confirmar a adequação ao TP1.
-> - [ ] Equipe confirmar o recorte final caso a issue #1 altere alguma decisão de escopo.
+Cariri Cultural é um sistema de apoio ao turismo e à descoberta da cultura regional do Cariri cearense. Ele reúne, em um só lugar, informações públicas sobre equipamentos culturais, atrações, eventos e estabelecimentos gastronômicos da região.
+
+Este é o projeto do TP1 de Modelagem e Design de Software (UFCA, 2026.2), desenvolvido pela Equipe 2: Alan, Cícero, Neto e Gabriel.
 
 ## Problema
 
-Informações sobre equipamentos culturais, atrações, eventos e estabelecimentos gastronômicos do Cariri ficam dispersas em diferentes canais, nem sempre estão atualizadas e podem ser difíceis de encontrar. Isso dificulta o planejamento de visitas e reduz a visibilidade de iniciativas culturais e gastronômicas da região.
+As informações sobre a cultura e a gastronomia do Cariri ficam espalhadas em diferentes canais, nem sempre estão atualizadas e podem ser difíceis de encontrar. Isso dificulta o planejamento de visitas e reduz a visibilidade das iniciativas culturais e gastronômicas da região.
 
-## Propósito e principais funcionalidades
+## Propósito
 
-O **Cariri Cultural** é um sistema de apoio ao turismo e à descoberta da cultura regional. Ele reúne informações públicas para que visitantes possam:
+O Cariri Cultural organiza essas informações para que o visitante encontre o que fazer, onde ir e quando ir, sem precisar de cadastro. Do outro lado, os responsáveis pelos locais mantêm os próprios dados atualizados, com regras de publicação, vínculo e auditoria que garantem a confiabilidade do que é exibido.
 
-- pesquisar locais e eventos por termo;
-- filtrar resultados por categoria e público;
-- consultar o perfil de um local;
-- consultar o calendário e a programação de eventos.
+## Funcionalidades
 
-O sistema também oferece funções administrativas para cadastrar e manter equipamentos culturais, atrações, estabelecimentos gastronômicos e ofertas. As ações administrativas exigem autenticação e devem respeitar as regras de publicação, vínculo e auditoria definidas para o projeto.
+- Pesquisa de locais e eventos por termo.
+- Filtro de locais e eventos por categoria e público.
+- Perfil do local, com funcionamento, custos, regras, acessibilidade, segurança, fonte e data de verificação dos dados.
+- Calendário e programação de eventos.
+- Cadastro e edição de equipamentos culturais.
+- Cadastro de estabelecimentos gastronômicos.
+- Cadastro, edição e remoção de atrações dos equipamentos culturais.
+- Cadastro, edição e remoção de ofertas (promoções, eventos e produtos especiais) dos estabelecimentos, que funcionam como espaço de **publicidade** dos locais.
+- Autenticação de administradores, com acesso restrito aos locais que cada um administra.
 
-## Escopo do TP1
+## Atores
 
-O TP1 cobre os 14 casos de uso priorizados pela equipe: UC-004, UC-005, UC-006, UC-009, UC-034, UC-035, UC-038, UC-039, UC-040, UC-041, UC-043, UC-044, UC-045 e UC-046.
+| Ator                                               | Papel no sistema                                                                                              |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Visitante**                                      | Pesquisa, filtra e consulta informações públicas sobre locais e eventos, sem autenticação.                    |
+| **Administrador da plataforma**                    | Cadastra e edita equipamentos culturais e cadastra estabelecimentos gastronômicos.                            |
+| **Administrador de equipamento cultural**          | Cadastra, edita e remove as atrações do equipamento que administra.                                           |
+| **Administrador de estabelecimento gastronômico**  | Cadastra, edita e remove as ofertas dos estabelecimentos que administra (perfil de gestão do estabelecimento). |
 
-Ficam fora deste recorte:
+Os nomes são os mesmos do [diagrama de casos de uso](casos-de-uso/diagrama-base-ihc). Só os administradores têm conta.
 
-- solicitação, cancelamento ou resposta a reservas;
-- pagamento de anúncios ou ofertas;
-- funcionalidades auxiliares da wiki de IHC que não fazem parte dos 14 casos priorizados, propostas neste rascunho como regras ou passos internos quando necessário; essa decisão ainda precisa ser confirmada pela equipe;
-- integrações operacionais com sistemas próprios de restaurantes, equipamentos culturais ou serviços de pagamento.
+## Escopo
 
-A exclusão de reservas decorre da decisão da equipe de manter o Cariri Cultural como um aplicativo de turismo e informação. Implementar reservas exigiria integração com sistemas externos dos estabelecimentos, o que não é objetivo deste trabalho.
+O escopo foi **aprovado pelo professor em 05/11/2026** ([issue #1](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/work_items/1)).
 
-## Atores e papéis
+| Dentro do TP1                                                                                     | Fora do TP1                                                                                   |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 14 casos de uso priorizados: UC-004, 005, 006, 009, 034, 035, 038, 039, 040, 041, 043, 044, 045 e 046. | **Reserva** (UC-081, 082 e 083).                                                              |
+| Validação de busca e procedência dos dados, tratadas como regras internas dos casos principais.   | **Pagamento** de anúncios ou ofertas.                                                         |
+| Publicidade dos locais por meio das ofertas.                                                      | Integração com sistemas próprios de restaurantes, equipamentos culturais ou pagamento.        |
 
-| Ator | Papel no sistema |
-| --- | --- |
-| **Visitante** | Pesquisa, filtra e consulta informações públicas sobre locais, equipamentos e eventos. |
-| **Administrador da plataforma** | Cadastra e edita equipamentos culturais, cadastra estabelecimentos gastronômicos e pode autenticar-se para executar ações administrativas. |
-| **Administrador de equipamento cultural** | Autentica-se para cadastrar, editar e remover atrações vinculadas ao equipamento que administra. |
-| **Administrador de estabelecimento gastronômico** | Autentica-se para cadastrar, editar e remover ofertas vinculadas ao estabelecimento que administra. |
+**Por que reserva ficou de fora:** o professor sugeriu contemplar reserva, mas a equipe decidiu em 11/11 manter o Cariri Cultural como um sistema de turismo e informação. Reservar exigiria integrar com os sistemas que cada estabelecimento já usa, o que foge do objetivo do trabalho.
 
-Os nomes dos atores são os mesmos adotados no diagrama de casos de uso e nas especificações descritivas do TP1.
+## Documentação
+
+| Artefato                                                          | Descrição                                               |
+| ----------------------------------------------------------------- | ------------------------------------------------------- |
+| [Casos de uso](casos-de-uso/indice)                               | Diagrama e especificações descritivas.                  |
+| [Diagrama de classes (CLS01)](classes/diagrama-de-classes)        | Classes do domínio, atributos, relacionamentos e métodos. |
+| [Diagramas de atividades](diagramas/indice-diagramas)             | Fluxo de cada caso de uso, com alternativos e exceções. |
+| [Diagramas de estados](diagramas/indice-estados)                  | Ciclo de vida do equipamento cultural e da oferta.      |
+| [Diagramas de sequência](diagramas/indice-sequencia)              | Troca de mensagens entre as classes em cada caso de uso. |
+| [Regras de negócio](referencias-ihc/business-rules)               | Regras herdadas do trabalho de IHC.                     |
 
 ## Referências
 
-Esta visão geral consolida o recorte definido pela equipe para o TP1 e adapta material da wiki do trabalho de IHC da equipe 6 (ES-IHC-ER-2026-01). As regras de negócio reaproveitadas permanecem identificadas na seção de referências da wiki.
+Esta visão geral adapta material da wiki do trabalho de IHC da equipe 6 (ES-IHC-ER-2026-01). As regras de negócio reaproveitadas estão identificadas na seção de referências desta wiki.
