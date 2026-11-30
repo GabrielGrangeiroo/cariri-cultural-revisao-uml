@@ -8,7 +8,7 @@
 > - [x] Decidir os quatro pontos em aberto (Evento, Sessão, Usuário e Imagem, nomes).
 > - [x] Gerar o arquivo `.puml` em `docs/03-classes/` e a imagem PNG a partir deste diagrama.
 > - [x] Acrescentar os métodos principais, base para os diagramas de sequência.
-> - [ ] Registrar o comentário da call (data, participantes e decisões) na issue #10.
+> - [x] Registrar o comentário da call (15/11, equipe completa) na issue #10.
 > - [ ] Gabriel revisar notação UML, clareza, adequação e consistência; Cícero e Neto também lerem.
 
 > **Apoio de IA:** este protótipo foi rascunhado com apoio do Claude a partir das especificações e regras de negócio publicadas nesta wiki. Ele só vale como artefato da equipe depois da call e da revisão.
