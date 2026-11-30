@@ -1,7 +1,7 @@
 ```text
 @startuml
 title ST03 — Máquina de estados do Equipamento Cultural
-caption Autor: Gabriel | Revisor: Cícero | Rascunho para validação em call da equipe
+caption Autor: Gabriel | Revisor: Cícero
 
 skinparam shadowing false
 skinparam state {
@@ -35,10 +35,5 @@ note right of INATIVO
   (RN-071 e RN-072).
 end note
 
-note bottom of PENDENTE
-  O enum do diagrama de classes também contém
-  ARQUIVADO. Sua entrada no ST03 depende de
-  decisão da equipe e atualização da issue #18.
-end note
 @enduml
 ```

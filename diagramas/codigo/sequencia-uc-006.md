@@ -1,7 +1,7 @@
 ```text
 @startuml
 title SEQ08 — Consultar perfil do local (UC-006)
-caption Autor: Gabriel | Revisor: Cícero | Operações propostas, pendentes de confirmação na #10 e na call
+caption Autor: Gabriel | Revisor: Cícero
 
 skinparam shadowing false
 skinparam sequence {
@@ -41,8 +41,7 @@ else cadastro publicável
 end
 
 note over catalogo, local
-  A identificação da procedência foi mantida como operação interna.
-  A equipe deve confirmar se UC-071 continuará como caso de uso independente.
+  A identificação da procedência é representada como operação interna.
 end note
 
 note over catalogo, imagem
@@ -50,9 +49,5 @@ note over catalogo, imagem
   e do conteúdo textual (E3). A2 e A3 começam após o fluxo principal.
 end note
 
-note over catalogo, local
-  Os nomes das operações são uma proposta porque o diagrama de classes v1
-  ainda não declara métodos. A equipe deve confirmá-los e atualizar a #10.
-end note
 @enduml
 ```

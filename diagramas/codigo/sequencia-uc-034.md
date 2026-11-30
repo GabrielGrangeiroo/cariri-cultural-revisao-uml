@@ -1,7 +1,7 @@
 ```text
 @startuml
 title SEQ07 — Cadastrar equipamento cultural (UC-034)
-caption Autor: Gabriel | Revisor: Cícero | Operações propostas, pendentes de confirmação na #10 e na call
+caption Autor: Gabriel | Revisor: Cícero
 
 skinparam shadowing false
 skinparam sequence {
@@ -48,10 +48,5 @@ else sessão autorizada
   end
 end
 
-note over catalogo, auditoria
-  Os nomes das operações são uma proposta porque o diagrama de classes v1
-  ainda não declara métodos. A equipe deve confirmá-los e atualizar a #10
-  para manter a rastreabilidade entre sequência, classes e código.
-end note
 @enduml
 ```

@@ -1,7 +1,7 @@
 ```text
 @startuml
 title ACT04 — Cadastrar equipamento cultural (UC-034)
-caption Autor: Gabriel | Revisor: Cícero | Rascunho para validação em call da equipe
+caption Autor: Gabriel | Revisor: Cícero
 
 skinparam shadowing false
 skinparam activity {
@@ -55,7 +55,6 @@ stop
 legend bottom
   Fluxos cobertos: principal, A1 (dados pendentes),
   A2 (cadastro duplicado) e E1 (sessão não autorizada).
-  A call deve confirmar decisões e eventuais ajustes antes da aprovação.
 endlegend
 @enduml
 ```
