@@ -12,3 +12,6 @@
 
 ## Atividade — UC-033
 ![Diagrama de atividades do UC-006](../docs/diagramas/Diagrma de Atividades - UC33.svg)
+
+## Atividade — UC-069
+![Diagrama de atividades do UC-069](../docs/diagramas/Diagrma de Atividades - UC69.svg)
