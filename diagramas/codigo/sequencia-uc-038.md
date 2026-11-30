@@ -20,28 +20,39 @@ participant Sessao as sessao
 admin -> administrador : getAuthenticated(email, senha)
 
 alt credenciais inválidas (E1)
-  administrador --> admin : autenticacaoNegada()
+  administrador --> admin : null
 else credenciais válidas
-  administrador -> administrador : verificarContaAtiva()
+  administrador --> admin : AbcAdministrador(id, ativo, perfil, vínculos)
 
   alt conta inativa (E2)
-    administrador --> admin : acessoNegado(CONTA_INATIVA)
+    note right of admin
+      Acesso negado:
+      conta inativa.
+    end note
   else conta ativa
-    administrador -> administrador : can(ACESSAR_AREA_ADMINISTRATIVA, recurso)
-
     alt vínculo obrigatório ausente (E3)
-      administrador --> admin : acessoNegado(VINCULO_AUSENTE)
+      note right of admin
+        Acesso negado:
+        vínculo obrigatório ausente.
+      end note
     else acesso autorizado
-      administrador -> sessao : create(administradorId)
-      sessao --> administrador : sessao(token, expiraEm)
-      administrador --> admin : autenticacaoConfirmada(sessao, permissoes)
+      admin -> sessao : create(administradorId)
+      sessao --> admin : Sessao(token, inicio, expiraEm)
+      admin -> sessao : findOneValidByToken(token)
+
+      alt token inválido ou expirado
+        sessao --> admin : null
+      else token válido
+        sessao --> admin : Sessao
+      end
     end
   end
 end
 
 note over administrador, sessao
-  getAuthenticated, can e Sessao.create constam no diagrama de classes v1.
-  verificarContaAtiva e os retornos devem ser confirmados na call e na #10.
+  O diagrama usa apenas os métodos definidos para SEQ03:
+  AbcAdministrador.getAuthenticated, Sessao.create e
+  Sessao.findOneValidByToken. As condições usam os dados retornados.
 end note
 @enduml
 ~~~

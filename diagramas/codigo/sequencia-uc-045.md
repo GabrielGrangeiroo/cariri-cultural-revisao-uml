@@ -22,37 +22,42 @@ participant RegistroAuditoria as auditoria
 admin -> sessao : findOneValidByToken(token)
 
 alt sessão inválida ou expirada
-  sessao --> admin : sessaoInvalida()
+  sessao --> admin : null
 else sessão autorizada
-  sessao --> admin : sessao(administradorId)
-  admin -> administrador : can(EDITAR_OFERTA, ofertaId)
+  sessao --> admin : Sessao(administradorId)
+  admin -> oferta : findOneById(ofertaId)
+  oferta --> admin : Oferta
+  admin -> administrador : can(EDITAR_OFERTA, oferta)
 
   alt oferta fora do escopo (E1 / RN-066)
-    administrador --> admin : operacaoNegada()
+    administrador --> admin : false
   else oferta autorizada
-    administrador --> admin : operacaoAutorizada()
-    admin -> oferta : findOneById(ofertaId)
-    oferta --> admin : ofertaAtual
+    administrador --> admin : true
     admin -> oferta : update(ofertaId, dados)
 
     alt dados inválidos ou incompletos (E2)
-      oferta --> admin : dadosInvalidos(campos)
-    else dados válidos
+      oferta --> admin : erro de validação: campos
+    else falha ao salvar (E3)
+      oferta --> admin : falha de persistência
+    else alteração salva
+      oferta --> admin : Oferta
       oferta -> oferta : updateVisibility()
+      oferta --> admin : EnumEstadoPublicacao
 
       alt estabelecimento inativo (A1 / RN-071)
-        oferta --> admin : ofertaAtualizada(PENDENTE)
+        note right of admin
+          Estado resultante:
+          PENDENTE.
+        end note
       else estabelecimento ativo
-        oferta --> admin : ofertaAtualizada(estado)
+        note right of admin
+          Visibilidade atualizada
+          conforme a validade.
+        end note
       end
 
-      alt falha ao salvar (E3)
-        oferta --> admin : atualizacaoFalhou()
-      else alteração salva
-        oferta -> auditoria : create(administradorId, EDICAO,\n"Oferta", ofertaId, conteudoAnterior)
-        auditoria --> oferta : registroConfirmado()
-        oferta --> admin : atualizacaoConfirmada(ofertaId, estado)
-      end
+      admin -> auditoria : create(administradorId, EDICAO,\n"Oferta", ofertaId, conteudoAnterior)
+      auditoria --> admin : RegistroAuditoria
     end
   end
 end
