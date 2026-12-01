@@ -75,6 +75,7 @@ package "Catálogo" #E3F2FD {
     + {static} findAllByCategorias(categorias: Categoria [*]): AbcLocal [*]
     + {static} validateSearchParams(termo: String [0..1], categorias: Categoria [*]): void
     + getMissingData(): String [*]
+    + updateVisibility(): EnumEstadoPublicacao
     + publish(): EnumEstadoPublicacao
     + isOpenAt(dataHora: DateTime): Boolean
     + findAllEventosAgenda(): Evento [*]
@@ -116,7 +117,6 @@ package "Catálogo" #E3F2FD {
     + {static} expireFinished(dataReferencia: DateTime): Integer
     + isFinished(dataReferencia: DateTime): Boolean
     + getSede(): AbcLocal [0..1]
-    + updateVisibility(): EnumEstadoPublicacao
   }
 
   class Categoria {
@@ -304,7 +304,7 @@ AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 - **Local abstrato:** `EquipamentoCultural`, `EstabelecimentoGastronomico` e `Evento` compartilham os dados que a busca, os filtros e o perfil do local usam (UC-004, UC-005, UC-006). Por isso esses dados ficam em `AbcLocal`, e cada subclasse guarda só os dados do seu tipo (RN-011, RN-012, RN-068). Como `AbcLocal` não é instanciável, todo local cadastrado precisa ser de uma das três especializações.
 - **Evento como especialização de local:** uma festa, um encontro ou outra programação pontual não se enquadra em equipamento cultural nem em estabelecimento gastronômico. `Evento` herda nome, descrição, endereço, estado, horários e imagens de `AbcLocal` e guarda só `inicio`, `fim` e `programacaoMusical`. Um evento pode ser sediado por outro local (associação `sedia`, opcional) ou acontecer por conta própria, como numa praça. Como `Evento` também é um `AbcLocal`, a associação sozinha permitiria um evento sediar outro; a nota `{a sede não é um Evento}` fecha essa possibilidade, e o código a garante em `Evento.validateSede` (E3 de UC-090) e, no banco, em dois gatilhos sobre a tabela `locais`, que recusam inclusive gravações feitas fora da API. O ciclo de vida do evento está no ST04: nasce `PUBLICADO` ou `PENDENTE` (dados mínimos, sede publicada), é cancelado (`INATIVO`) ou arquivado ao fim do período (`ARQUIVADO`, RN-084). A agenda de cada local (UC-009) vem de `findAllEventosAgenda`, que lista só os eventos publicados que ele sedia.
 - **Composição para conteúdos administrativos:** uma `Atracao` só existe vinculada a um equipamento, e uma `Oferta` só existe vinculada a um estabelecimento (RN-071). `Imagem` é parte de duas composições (`AbcLocal` e `Atracao`), ligadas pela restrição `{xor}`: cada imagem pertence a exatamente um dos dois todos. Sem ela, as duas multiplicidades `0..1` admitiriam uma imagem com dois donos (ciclo de vida e contagem da RN-014 ambíguos) ou sem nenhum. No banco, a mesma regra é o `CHECK` da tabela `imagens`. A remoção é lógica: o `estado` passa a `INATIVO` e o histórico fica em `RegistroAuditoria` (RN-074, RN-075).
-- **Estado de publicação:** `AbcLocal`, `Atracao` e `Oferta` usam a mesma enumeração `EnumEstadoPublicacao`; `Evento` a herda de `AbcLocal`. Cadastros com dados mínimos pendentes ficam `PENDENTE` (A1 de UC-034, UC-039, UC-043 e UC-044). Ofertas vencidas ficam `INATIVO` ou `ARQUIVADO` (RN-073).
+- **Estado de publicação:** `AbcLocal`, `Atracao` e `Oferta` usam a mesma enumeração `EnumEstadoPublicacao`; `Evento` a herda de `AbcLocal`. Cadastros com dados mínimos pendentes ficam `PENDENTE` (A1 de UC-034, UC-039, UC-043 e UC-044). Ofertas vencidas ficam `ARQUIVADO` (RN-073, ST02). A RN-073 admite arquivar ou inativar; a equipe reservou `INATIVO` para a remoção feita pelo administrador (UC-046), para que o estado diga se a oferta saiu por vencimento ou por decisão de alguém.
 - **Perfis administrativos:** `AbcAdministrador` tem três especializações, uma por ator do diagrama de casos de uso. O vínculo com o local (RN-066, RN-067) é a associação `administra`, com a mesma multiplicidade para os dois perfis: cada local tem no máximo um administrador (`0..1`), e cada administrador administra zero ou mais locais do seu tipo (`0..*`). O lado do administrador é `0..1` porque o local é cadastrado pelo administrador da plataforma (UC-034, UC-043) e nasce sem vínculo; o lado do local é `0..*` porque a conta pode existir antes de ser vinculada. Sem vínculo, a conta entra só com as permissões que não dependem de vínculo e é informada da limitação (A1 de UC-038); as ações de gestão continuam bloqueadas (RN-067). **Limitação assumida:** nenhum dos 14 casos de uso do recorte cria esse vínculo; no protótipo ele vem dos dados iniciais (seed). O administrador da plataforma gerencia qualquer local e por isso não tem essa associação.
 - **Auditoria:** `RegistroAuditoria` guarda responsável, data e hora, tipo de ação e recurso afetado (RN-076). `conteudoAnterior` guarda o histórico exigido pela RN-075.
 - **Horários:** `HorarioFuncionamento` separa horário regular e excepcional (feriados), para atender à RN-021 e ao A1 de UC-006.
@@ -321,6 +321,8 @@ Os métodos seguem o padrão de declaração usado no projeto de referência do 
 | `update(id, dados)` | Edição | `EquipamentoCultural.update`, `Atracao.update`, `Oferta.update` |
 | `findOneBy…` / `findAllBy…` | Consultas | `AbcLocal.findAllByTermo`, `Evento.findAllByPeriodo`, `Sessao.findOneValidByToken` |
 | `validate…` | Validações que lançam erro de validação | `AbcLocal.validateSearchParams`, `Categoria.validateApproved`, `EstabelecimentoGastronomico.validateUniqueCnpj` |
+| `updateVisibility()` | Recalcula o estado (`PUBLICADO` ou `PENDENTE`) depois de cadastrar, editar ou quando o local ou equipamento de que o objeto depende muda. Mesmo nome em `AbcLocal`, `Atracao` e `Oferta`; não altera `INATIVO` nem `ARQUIVADO` | `AbcLocal.updateVisibility`, `Atracao.updateVisibility`, `Oferta.updateVisibility` |
+| `publish()` | Evento "publicar" das máquinas de estados ST03 e ST04, disparado pelo administrador: recusa a transição inválida (inativo ou encerrado) e depois chama `updateVisibility()` | `AbcLocal.publish`, redefinido em `Evento` |
 | `inactivateById` / `expire…` | Remoção lógica e expiração | `Atracao.inactivateById`, `Oferta.expireOverdue`, `Sessao.expireById` |
 | `can(acao, recurso)` | Autorização por perfil | Abstrato em `AbcAdministrador`, redefinido em cada especialização (RN-066, RN-067) |
 | `getAuthenticated(email, senha)` | Autenticação; usa `hashPassword` e `comparePassword`, privados | `AbcAdministrador.getAuthenticated` |
@@ -337,9 +339,9 @@ Métodos sublinhados (`{static}`) agem sobre a classe, como cadastro e consultas
 | SEQ04 | UC-045 Editar oferta | `Sessao.findOneValidByToken`, `AbcAdministrador.can`, `Oferta.findOneById`, `Oferta.update`, `Oferta.updateVisibility`, `RegistroAuditoria.create` |
 | SEQ05 | UC-039 Cadastrar atração | `AbcAdministrador.can`, `Atracao.create`, `Atracao.getMissingData`, `Atracao.updateVisibility`, `RegistroAuditoria.create` |
 | SEQ06 | UC-044 Cadastrar oferta | `AbcAdministrador.can`, `Oferta.create`, `Oferta.getMissingData`, `Oferta.updateVisibility`, `RegistroAuditoria.create` |
-| SEQ07 | UC-034 Cadastrar equipamento | `AbcAdministrador.can`, `EquipamentoCultural.validateUniqueNome`, `EquipamentoCultural.create`, `AbcLocal.publish`, `RegistroAuditoria.create` |
+| SEQ07 | UC-034 Cadastrar equipamento | `AbcAdministrador.can`, `EquipamentoCultural.validateUniqueNome`, `EquipamentoCultural.create`, `AbcLocal.updateVisibility`, `RegistroAuditoria.create` |
 | SEQ08 | UC-006 Consultar perfil | `AbcLocal.findOnePublishedById`, `AbcLocal.isOpenAt`, `HorarioFuncionamento.covers` |
-| — | UC-090 Cadastrar evento | `AbcAdministrador.can`, `Evento.validatePeriodo`, `Evento.validateSede`, `Evento.create`, `AbcLocal.publish`, `RegistroAuditoria.create` |
+| — | UC-090 Cadastrar evento | `AbcAdministrador.can`, `Evento.validatePeriodo`, `Evento.validateSede`, `Evento.create`, `AbcLocal.updateVisibility`, `RegistroAuditoria.create` |
 
 ## Pontos decididos na call
 

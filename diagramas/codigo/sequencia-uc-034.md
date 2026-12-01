@@ -46,7 +46,7 @@ else sessão válida
       equipamento --> ator : ValidationError(cadastro existente)\n[prosseguir no UC-035]
     else cadastro único
       ator -> equipamento : create(dados)
-      equipamento -> equipamento : publish()
+      equipamento -> equipamento : updateVisibility()
 
       alt dados mínimos completos (RN-068)
         equipamento -> equipamento : estado = PUBLICADO

@@ -42,6 +42,7 @@ package "Catálogo" #E3F2FD {
     + {static} findAllByCategorias(categorias: Categoria [*]): AbcLocal [*]
     + {static} validateSearchParams(termo: String [0..1], categorias: Categoria [*]): void
     + getMissingData(): String [*]
+    + updateVisibility(): EnumEstadoPublicacao
     + publish(): EnumEstadoPublicacao
     + isOpenAt(dataHora: DateTime): Boolean
     + findAllEventosAgenda(): Evento [*]
@@ -83,7 +84,6 @@ package "Catálogo" #E3F2FD {
     + {static} expireFinished(dataReferencia: DateTime): Integer
     + isFinished(dataReferencia: DateTime): Boolean
     + getSede(): AbcLocal [0..1]
-    + updateVisibility(): EnumEstadoPublicacao
   }
 
   class Categoria {
