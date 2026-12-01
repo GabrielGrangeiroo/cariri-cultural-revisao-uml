@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1770" height="1608" viewBox="0 0 1770 1608">
+<defs><marker id="call" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#202020"/></marker><marker id="reply" viewBox="0 0 11 10" refX="10" refY="5" markerWidth="11" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#202020" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1770" height="1608" fill="white" stroke="none" stroke-width="1.4"/>
+<rect x="18" y="18" width="1734" height="1572" fill="none" stroke="#202020" stroke-width="1.4"/>
+<path d="M 18 18 H 767.5625 v 30 l -14 14 H 18 Z" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="32" y="47" font-family="DejaVu Sans, sans-serif" font-size="21" text-anchor="start" font-weight="bold" fill="#151515">sd UC-005 — Filtrar locais e eventos por categoria e público</text>
+<circle cx="175" cy="91" r="12" fill="white" stroke="#202020" stroke-width="1.6"/>
+<line x1="175" y1="103" x2="175" y2="136" stroke="#202020" stroke-width="1.5"/>
+<line x1="153" y1="115" x2="197" y2="115" stroke="#202020" stroke-width="1.5"/>
+<line x1="175" y1="136" x2="155" y2="157" stroke="#202020" stroke-width="1.5"/>
+<line x1="175" y1="136" x2="195" y2="157" stroke="#202020" stroke-width="1.5"/>
+<text x="175" y="183" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">Visitante</text>
+<line x1="175" y1="193" x2="175" y2="1568" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="438" y="100" width="354" height="68" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="615" y="141" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">Sistema</text>
+<line x1="615" y1="168" x2="615" y2="1568" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="878" y="100" width="354" height="68" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="1055" y="141" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">AbcLocal</text>
+<line x1="1055" y1="168" x2="1055" y2="1568" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="1318" y="100" width="354" height="68" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="1495" y="141" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">Categoria</text>
+<line x1="1495" y1="168" x2="1495" y2="1568" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="40" y="208" width="1645" height="1339" fill="none" stroke="#202020" stroke-width="1.5"/>
+<rect x="124" y="226" width="528.25" height="24" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="128" y="244" font-family="DejaVu Sans, sans-serif" font-size="18" text-anchor="start" fill="#151515">[primeira filtragem ou alteração / remoção de filtros (A1)]</text>
+<path d="M 40 208 h 70 v 25 l -12 12 h -58 z" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="52" y="233" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="start" font-weight="bold" fill="#151515">loop</text>
+<rect x="217.921875" y="273" width="354.15625" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="292" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">Aplicar, alterar ou remover filtros de</text>
+<rect x="284.8359375" y="298" width="220.328125" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="317" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">categoria e/ou público</text>
+<line x1="175" y1="330" x2="615" y2="330" stroke="#202020" stroke-width="1.5" marker-end="url(#call)"/>
+<rect x="55" y="373" width="1610" height="80" fill="white" stroke="#202020" stroke-width="1.4"/>
+<path d="M 55 373 h 70 v 25 l -12 12 h -58 z" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="67" y="398" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="start" font-weight="bold" fill="#151515">ref</text>
+<text x="885.0" y="409" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">UC-069 — Validar parâmetros de busca</text>
+<rect x="50" y="485" width="1625" height="1020" fill="none" stroke="#202020" stroke-width="1.5"/>
+<rect x="134" y="503" width="195.21875" height="24" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="138" y="521" font-family="DejaVu Sans, sans-serif" font-size="18" text-anchor="start" fill="#151515">[parâmetros válidos]</text>
+<path d="M 50 485 h 70 v 25 l -12 12 h -58 z" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="62" y="510" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="start" font-weight="bold" fill="#151515">opt</text>
+<rect x="680.6640625" y="550" width="308.671875" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="835.0" y="569" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">findAllByCategorias(categorias)</text>
+<line x1="615" y1="582" x2="1048" y2="582" stroke="#202020" stroke-width="1.5" marker-end="url(#call)"/>
+<rect x="1048" y="582" width="14" height="66" fill="white" stroke="#202020" stroke-width="1.3"/>
+<rect x="636.9375" y="616" width="396.125" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="835.0" y="635" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">resultados filtrados ou falha de filtragem</text>
+<line x1="1048" y1="648" x2="615" y2="648" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#reply)"/>
+<rect x="60" y="689" width="1605" height="774" fill="none" stroke="#202020" stroke-width="1.5"/>
+<rect x="144" y="707" width="295.03125" height="24" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="148" y="725" font-family="DejaVu Sans, sans-serif" font-size="18" text-anchor="start" fill="#151515">[falha interna de filtragem (E1)]</text>
+<path d="M 60 689 h 70 v 25 l -12 12 h -58 z" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="72" y="714" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="start" font-weight="bold" fill="#151515">alt</text>
+<rect x="220.5234375" y="754" width="348.953125" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="773" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">Informar impossibilidade de filtrar e</text>
+<rect x="252.609375" y="779" width="284.78125" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="798" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">manter resultados anteriores</text>
+<line x1="615" y1="811" x2="175" y2="811" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#reply)"/>
+<line x1="60" y1="854" x2="1665" y2="854" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="72" y="868" width="412.3125" height="24" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="76" y="886" font-family="DejaVu Sans, sans-serif" font-size="18" text-anchor="start" fill="#151515">[nenhum resultado com todos os filtros (A2)]</text>
+<rect x="510" y="922" width="705" height="222" fill="none" stroke="#202020" stroke-width="1.5"/>
+<rect x="594" y="940" width="194.09375" height="24" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="598" y="958" font-family="DejaVu Sans, sans-serif" font-size="18" text-anchor="start" fill="#151515">[cada filtro aplicado]</text>
+<path d="M 510 922 h 70 v 25 l -12 12 h -58 z" fill="white" stroke="#202020" stroke-width="1.4"/>
+<text x="522" y="947" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="start" font-weight="bold" fill="#151515">loop</text>
+<rect x="678.2109375" y="987" width="313.578125" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="835.0" y="1006" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">findAllByCategorias([categoria])</text>
+<line x1="615" y1="1019" x2="1048" y2="1019" stroke="#202020" stroke-width="1.5" marker-end="url(#call)"/>
+<rect x="1048" y="1019" width="14" height="66" fill="white" stroke="#202020" stroke-width="1.3"/>
+<rect x="741.75" y="1053" width="186.5" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="835.0" y="1072" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">resultados do filtro</text>
+<line x1="1048" y1="1085" x2="615" y2="1085" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#reply)"/>
+<rect x="207.171875" y="1161" width="375.65625" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="1180" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">Exibir resultados dos filtros que deram</text>
+<rect x="226.2421875" y="1186" width="337.515625" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="1205" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">certo, filtros aplicados e filtros não</text>
+<rect x="331.8203125" y="1211" width="126.359375" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="1230" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">encontrados</text>
+<line x1="615" y1="1243" x2="175" y2="1243" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#reply)"/>
+<line x1="60" y1="1286" x2="1665" y2="1286" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="72" y="1300" width="451.34375" height="24" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="76" y="1318" font-family="DejaVu Sans, sans-serif" font-size="18" text-anchor="start" fill="#151515">[resultados encontrados com os filtros aplicados]</text>
+<rect x="231.03125" y="1347" width="327.9375" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="1366" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">Exibir resultados filtrados e filtros</text>
+<rect x="346.0234375" y="1372" width="97.953125" height="25" fill="white" stroke="none" stroke-width="1.4"/>
+<text x="395.0" y="1391" font-family="DejaVu Sans, sans-serif" font-size="19" text-anchor="middle" fill="#151515">aplicados</text>
+<line x1="615" y1="1404" x2="175" y2="1404" stroke="#202020" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#reply)"/>
+</svg>

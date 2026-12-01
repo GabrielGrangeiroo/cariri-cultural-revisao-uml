@@ -2,20 +2,38 @@
 
 Os diagramas estão organizados pelo número do caso de uso.
 
+## Sequência — UC-004
+
+![Diagrama de sequência do UC-004](../docs/diagramas/sequencia-uc-004.svg)
+
+Mostra a busca por termo, com validação dos parâmetros, apresentação dos resultados e opções para corrigir ou refinar a pesquisa.
+
+## Sequência — UC-005
+
+![Diagrama de sequência do UC-005](../docs/diagramas/sequencia-uc-005.svg)
+
+Mostra a filtragem por categoria e público, incluindo a alteração dos filtros e o tratamento de resultados ausentes ou falhas.
+
 ## Sequência — UC-006
 
 ![Diagrama de sequência do UC-006](../docs/diagramas/sequencia-uc-006.png)
 
-**SEQ08** · Autor: Gabriel · Revisor: Cícero. Consulta apenas locais publicados com `AbcLocal.findOnePublishedById`, calcula o estado aberto/fechado com `AbcLocal.isOpenAt` e `HorarioFuncionamento.covers`, e devolve o perfil consolidado com procedência, mídias e alerta quando os dados sensíveis estiverem desatualizados.
+**SEQ08** · Autor: Gabriel · Revisor: Cícero. Mostra a consulta ao perfil de um local publicado, com horários, mídias e avisos sobre informações desatualizadas.
 
 - [Código PlantUML](diagramas/codigo/sequencia-uc-006)
 - [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-006.puml)
+
+## Sequência — UC-033
+
+![Diagrama de sequência do UC-033](../docs/diagramas/sequencia-uc-033.svg)
+
+Mostra como compartilhar o link público do perfil por aplicativo ou copiá-lo, e o que acontece se o conteúdo deixar de estar disponível.
 
 ## Sequência — UC-034
 
 ![Diagrama de sequência do UC-034](../docs/diagramas/sequencia-uc-034.png)
 
-**SEQ07** · Autor: Gabriel · Revisor: Cícero. Valida a sessão com `Sessao.findOneValidByToken`, verifica permissão com `AdministradorPlataforma.can`, evita duplicidade com `EquipamentoCultural.validateUniqueNome`, cria com `EquipamentoCultural.create`, define a publicação com o método herdado `AbcLocal.publish` e registra a criação com `RegistroAuditoria.create`.
+**SEQ07** · Autor: Gabriel · Revisor: Cícero. Mostra o cadastro de um equipamento cultural, desde a verificação de acesso até a publicação e o registro da criação.
 
 - [Código PlantUML](diagramas/codigo/sequencia-uc-034)
 - [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-034.puml)
@@ -31,7 +49,7 @@ Os diagramas estão organizados pelo número do caso de uso.
 
 ![Diagrama de sequência do UC-039](../docs/diagramas/sequencia-uc-039.png)
 
-**SEQ05** · Autor: Alan · Revisor: Gabriel. Mostra o fluxo principal do cadastro de atração com as classes e métodos do CLS01: a sessão é validada (`Sessao.findOneValidByToken`), o perfil é autorizado (`AdministradorEquipamento.can`), `Atracao.create` define o estado por `getMissingData` e `updateVisibility` e grava a operação com `RegistroAuditoria.create`. Os blocos `alt` mostram E1, E2 e A1.
+**SEQ05** · Autor: Alan · Revisor: Gabriel. Mostra o cadastro de uma atração, com verificação de acesso e dos dados necessários para publicar ou manter o cadastro pendente.
 
 - [Código PlantUML](diagramas/codigo/sequencia-uc-039)
 
@@ -39,7 +57,7 @@ Os diagramas estão organizados pelo número do caso de uso.
 
 ![Diagrama de sequência do UC-044](../docs/diagramas/sequencia-uc-044.png)
 
-**SEQ06** · Autor: Alan · Revisor: Gabriel. Mesmo padrão do SEQ05, aplicado à oferta: autorização por `AdministradorEstabelecimento.can`, criação por `Oferta.create`, estado definido por `getMissingData` e `updateVisibility` (RN-069, RN-071, RN-072) e registro em `RegistroAuditoria.create`. Os blocos `alt` mostram E1 (estabelecimento de outro administrador), E2 (período de validade inválido) e A1 (oferta pendente).
+**SEQ06** · Autor: Alan · Revisor: Gabriel. Mostra o cadastro de uma oferta, com verificação de acesso, validade e dados necessários para sua publicação.
 
 - [Código PlantUML](diagramas/codigo/sequencia-uc-044)
 
@@ -49,3 +67,9 @@ Os diagramas estão organizados pelo número do caso de uso.
 
 - [Código PlantUML](diagramas/codigo/sequencia-uc-045)
 - [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-045.puml)
+
+## Sequência — UC-069
+
+![Diagrama de sequência do UC-069](../docs/diagramas/sequencia-uc-069.svg)
+
+Mostra a validação do termo e dos filtros antes da busca, com orientações para corrigir parâmetros inválidos.
