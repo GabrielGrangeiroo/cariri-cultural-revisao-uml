@@ -15,6 +15,6 @@ Neste rascunho, funcionalidades auxiliares da wiki de IHC que não pertencem a e
 Os casos de reserva UC-081, UC-082 e UC-083 também foram excluídos. A equipe decidiu manter o Cariri Cultural como um sistema de turismo e informação, sem integração com os sistemas de reserva dos estabelecimentos.
 
 ## Diagrama de Casos de Uso
-![Diagrama de Casos de Uso](../docs/diagramas/Diagramadecasosdeuso-Cariri Cultural-MDS.png)
+![Diagrama de Casos de Uso](../docs/diagramas/Diagramadecasosdeuso-Cariri Cultural-MDS.jpg)
 
 *O diagrama está disponível também em: [Link como editor](https://miro.com/welcomeonboard/eGdObk4zb2U3cDFKcExRTmxKeFE1cU1YeldCSllsYlZ2WlYwWlV6NGl4aVNMS1BRUHFNeG5FeG5hUlFBZm1rdlBTMUlDUlVKOU5QL2dOUHM2eVJsZUlubExnKzNGTGRXV2dZL2krWllsU0NKeklMRndIVlk1Q1ExNDVKdDR0ZFpNakdSWkpBejJWRjJhRnhhb1UwcS9BPT0hdjE=?share_link_id=18422773714)*
