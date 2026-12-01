@@ -44,6 +44,7 @@ package "Catálogo" #E3F2FD {
     + getMissingData(): String [*]
     + publish(): EnumEstadoPublicacao
     + isOpenAt(dataHora: DateTime): Boolean
+    + findAllEventosAgenda(): Evento [*]
   }
 
   class EquipamentoCultural {
@@ -73,10 +74,16 @@ package "Catálogo" #E3F2FD {
     - fim: DateTime
     - programacaoMusical: String [0..1]
     --
+    + {static} create(dados: Map): Evento
+    + {static} validatePeriodo(inicio: DateTime, fim: DateTime): void
+    + {static} validateSede(localSedeId: Long): AbcLocal
     + {static} findAllByPeriodo(inicio: Date, fim: Date): Evento [*]
     + {static} findAllByLocalId(localId: Long): Evento [*]
+    + {static} findAllPublishedByLocalId(localId: Long): Evento [*]
     + {static} expireFinished(dataReferencia: DateTime): Integer
     + isFinished(dataReferencia: DateTime): Boolean
+    + getSede(): AbcLocal [0..1]
+    + updateVisibility(): EnumEstadoPublicacao
   }
 
   class Categoria {
@@ -173,7 +180,7 @@ package "Acesso e auditoria" #FFF3E0 {
 
   class AdministradorEquipamento {
     + can(acao: String, recurso: Object [0..1]): Boolean
-    + getEquipamento(): EquipamentoCultural
+    + findAllEquipamentos(): EquipamentoCultural [*]
   }
 
   class AdministradorEstabelecimento {
@@ -205,21 +212,21 @@ package "Acesso e auditoria" #FFF3E0 {
   }
 }
 
-class EnumEstadoPublicacao #EEEEEE {
+enum EnumEstadoPublicacao <<enumeration>> #EEEEEE {
   PENDENTE
   PUBLICADO
   INATIVO
   ARQUIVADO
 }
 
-class EnumTipoAcao #EEEEEE {
+enum EnumTipoAcao <<enumeration>> #EEEEEE {
   CRIACAO
   EDICAO
   REMOCAO
   ASSOCIACAO
 }
 
-class EnumFormatoAtendimento #EEEEEE {
+enum EnumFormatoAtendimento <<enumeration>> #EEEEEE {
   MESA_COM_GARCOM
   SELF_SERVICE
   RODIZIO
@@ -232,11 +239,16 @@ AbcLocal <|-- EquipamentoCultural
 AbcLocal <|-- EstabelecimentoGastronomico
 AbcLocal <|-- Evento
 
-AbcLocal "0..*" --> "1" Categoria : classificado em
+AbcLocal "0..*" --> "1..*" Categoria : classificado em
 AbcLocal "1" *-- "0..*" HorarioFuncionamento : funciona em
 AbcLocal "0..1" *-- "0..*" Imagem : exibe
 Atracao "0..1" *-- "0..*" Imagem : exibe
+note "{xor}\nCada Imagem pertence a exatamente um todo:\num AbcLocal ou uma Atracao, nunca aos dois\ne nunca a nenhum." as NotaXorImagem
+NotaXorImagem .. Imagem
 AbcLocal "0..1" o-- "0..*" Evento : sedia
+note on link
+  {a sede não é um Evento}
+end note
 Atracao "0..1" -- "0..*" Evento : programação
 
 EquipamentoCultural "1" *-- "0..*" Atracao : oferece
@@ -246,8 +258,8 @@ AbcAdministrador <|-- AdministradorPlataforma
 AbcAdministrador <|-- AdministradorEquipamento
 AbcAdministrador <|-- AdministradorEstabelecimento
 
-AdministradorEquipamento "1" -- "1" EquipamentoCultural : administra >
-AdministradorEstabelecimento "1" -- "1..*" EstabelecimentoGastronomico : administra >
+AdministradorEquipamento "0..1" -- "0..*" EquipamentoCultural : administra >
+AdministradorEstabelecimento "0..1" -- "0..*" EstabelecimentoGastronomico : administra >
 AbcAdministrador "1" -- "0..*" Sessao : inicia >
 AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 

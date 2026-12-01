@@ -19,3 +19,13 @@
 A issue #17 propunha os estados rascunho, ativa, expirada e removida. Eles correspondem, nessa ordem, a `PENDENTE`, `PUBLICADO`, `ARQUIVADO` e `INATIVO`; foram usados os nomes do diagrama de classes para manter a consistência.
 
 - [Código PlantUML](diagramas/codigo/estado-oferta)
+
+## Estados do Evento
+
+**Responsável:** Alan · Casos de uso: [UC-090](../casos-de-uso/UC-090) e [UC-009](../casos-de-uso/UC-009) · [página do diagrama](../modelos/estados-evento)
+
+![Diagrama de estados do Evento](../docs/diagramas/estados-evento.png)
+
+**ST04** · Autor: Alan. Ciclo de vida de um evento com os estados de `EnumEstadoPublicacao` (CLS01). O evento nasce `PUBLICADO` ou `PENDENTE` conforme os dados mínimos e a sede publicada (UC-090). Alterna entre esses dois estados quando a sede muda de estado. Termina `ARQUIVADO` quando o período acaba (RN-084) ou `INATIVO` quando é cancelado, podendo ser reativado. Em linguagem do dia a dia: pendente, ativo, expirado e cancelado correspondem a `PENDENTE`, `PUBLICADO`, `ARQUIVADO` e `INATIVO`. As setas tracejadas em vermelho são transições que o sistema bloqueia.
+
+- [Código PlantUML](diagramas/codigo/estado-evento)

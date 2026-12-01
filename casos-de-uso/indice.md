@@ -21,5 +21,6 @@ Diagrama adaptado: [diagrama de casos de uso do TP1](casos-de-uso/diagrama-base-
 - [UC-070](casos-de-uso/UC-070)
 - [UC-071](casos-de-uso/UC-071)
 - [UC-080](casos-de-uso/UC-080)
+- [UC-090](casos-de-uso/UC-090) — fora dos 14 priorizados; completa o UC-009 com o cadastro de eventos
 
 Neste rascunho, os casos auxiliares UC-069, UC-070 e UC-071 não integram o conjunto dos 14 casos priorizados. Quando uma regra equivalente for necessária, ela aparece como passo interno do caso principal. Essa proposta aguarda confirmação na call da equipe. Os casos de reserva UC-081, UC-082 e UC-083 estão fora do escopo por decisão da equipe.

@@ -19,14 +19,14 @@ O diagrama apresenta as classes do domínio necessárias para os 14 casos de uso
 
 A especificação do TP1 não exige métodos no diagrama de classes, mas os diagramas de sequência precisam deles. Por isso o diagrama traz um conjunto amplo de métodos candidatos; a equipe escolhe os principais para os diagramas de sequência (ver [Métodos](#métodos)).
 
-Os nomes seguem a sugestão da issue #10: CamelCase e sem acento, para que o código e os diagramas de sequência usem os mesmos nomes. Classes abstratas levam o prefixo `Abc` (`AbcLocal`, `AbcAdministrador`) e aparecem com o nome em itálico e enumerações levam o prefixo `Enum` (`EnumEstadoPublicacao`, `EnumTipoAcao`, `EnumFormatoAtendimento`), no lugar dos estereótipos `<<abstract>>` e `<<enumeration>>`.
+Os nomes seguem a sugestão da issue #10: CamelCase e sem acento, para que o código e os diagramas de sequência usem os mesmos nomes. Classes abstratas levam o prefixo `Abc` (`AbcLocal`, `AbcAdministrador`) e aparecem com o nome em itálico, como a UML permite. Enumerações levam o prefixo `Enum` (`EnumEstadoPublicacao`, `EnumTipoAcao`, `EnumFormatoAtendimento`), convenção da issue #10 para que o nome seja igual ao do código; como o prefixo não substitui a notação, elas também levam a palavra-chave `«enumeration»` exigida pela norma UML.
 
 ## Arquivos do diagrama
 
 - Fonte PlantUML: [`docs/03-classes/diagrama-de-classes-v1.puml`](../docs/03-classes/diagrama-de-classes-v1.puml)
 - Imagem gerada a partir da fonte: [`docs/03-classes/diagrama-de-classes-v1.png`](../docs/03-classes/diagrama-de-classes-v1.png)
 
-O arquivo `.puml` é a fonte oficial. Ao alterar o diagrama, edite o `.puml`, copie o mesmo conteúdo para o bloco abaixo e gere o PNG de novo, para que os três fiquem iguais.
+O arquivo `.puml` é a fonte oficial. Ao alterar o diagrama, edite o `.puml`, copie o mesmo conteúdo para o bloco abaixo e gere o PNG de novo, para que os três fiquem iguais. O diagrama passa de 4096 px de largura, o limite padrão do PlantUML para PNG; gere com `PLANTUML_LIMIT_SIZE=16384 plantuml -tpng docs/03-classes/diagrama-de-classes-v1.puml`, senão a metade direita sai cortada.
 
 ## Diagrama editável
 
@@ -77,6 +77,7 @@ package "Catálogo" #E3F2FD {
     + getMissingData(): String [*]
     + publish(): EnumEstadoPublicacao
     + isOpenAt(dataHora: DateTime): Boolean
+    + findAllEventosAgenda(): Evento [*]
   }
 
   class EquipamentoCultural {
@@ -106,10 +107,16 @@ package "Catálogo" #E3F2FD {
     - fim: DateTime
     - programacaoMusical: String [0..1]
     --
+    + {static} create(dados: Map): Evento
+    + {static} validatePeriodo(inicio: DateTime, fim: DateTime): void
+    + {static} validateSede(localSedeId: Long): AbcLocal
     + {static} findAllByPeriodo(inicio: Date, fim: Date): Evento [*]
     + {static} findAllByLocalId(localId: Long): Evento [*]
+    + {static} findAllPublishedByLocalId(localId: Long): Evento [*]
     + {static} expireFinished(dataReferencia: DateTime): Integer
     + isFinished(dataReferencia: DateTime): Boolean
+    + getSede(): AbcLocal [0..1]
+    + updateVisibility(): EnumEstadoPublicacao
   }
 
   class Categoria {
@@ -206,7 +213,7 @@ package "Acesso e auditoria" #FFF3E0 {
 
   class AdministradorEquipamento {
     + can(acao: String, recurso: Object [0..1]): Boolean
-    + getEquipamento(): EquipamentoCultural
+    + findAllEquipamentos(): EquipamentoCultural [*]
   }
 
   class AdministradorEstabelecimento {
@@ -238,21 +245,21 @@ package "Acesso e auditoria" #FFF3E0 {
   }
 }
 
-class EnumEstadoPublicacao #EEEEEE {
+enum EnumEstadoPublicacao <<enumeration>> #EEEEEE {
   PENDENTE
   PUBLICADO
   INATIVO
   ARQUIVADO
 }
 
-class EnumTipoAcao #EEEEEE {
+enum EnumTipoAcao <<enumeration>> #EEEEEE {
   CRIACAO
   EDICAO
   REMOCAO
   ASSOCIACAO
 }
 
-class EnumFormatoAtendimento #EEEEEE {
+enum EnumFormatoAtendimento <<enumeration>> #EEEEEE {
   MESA_COM_GARCOM
   SELF_SERVICE
   RODIZIO
@@ -265,11 +272,16 @@ AbcLocal <|-- EquipamentoCultural
 AbcLocal <|-- EstabelecimentoGastronomico
 AbcLocal <|-- Evento
 
-AbcLocal "0..*" --> "1" Categoria : classificado em
+AbcLocal "0..*" --> "1..*" Categoria : classificado em
 AbcLocal "1" *-- "0..*" HorarioFuncionamento : funciona em
 AbcLocal "0..1" *-- "0..*" Imagem : exibe
 Atracao "0..1" *-- "0..*" Imagem : exibe
+note "{xor}\nCada Imagem pertence a exatamente um todo:\num AbcLocal ou uma Atracao, nunca aos dois\ne nunca a nenhum." as NotaXorImagem
+NotaXorImagem .. Imagem
 AbcLocal "0..1" o-- "0..*" Evento : sedia
+note on link
+  {a sede não é um Evento}
+end note
 Atracao "0..1" -- "0..*" Evento : programação
 
 EquipamentoCultural "1" *-- "0..*" Atracao : oferece
@@ -279,8 +291,8 @@ AbcAdministrador <|-- AdministradorPlataforma
 AbcAdministrador <|-- AdministradorEquipamento
 AbcAdministrador <|-- AdministradorEstabelecimento
 
-AdministradorEquipamento "1" -- "1" EquipamentoCultural : administra >
-AdministradorEstabelecimento "1" -- "1..*" EstabelecimentoGastronomico : administra >
+AdministradorEquipamento "0..1" -- "0..*" EquipamentoCultural : administra >
+AdministradorEstabelecimento "0..1" -- "0..*" EstabelecimentoGastronomico : administra >
 AbcAdministrador "1" -- "0..*" Sessao : inicia >
 AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 
@@ -290,14 +302,14 @@ AbcAdministrador "1" -- "0..*" RegistroAuditoria : responsável por >
 ## Decisões de modelagem propostas
 
 - **Local abstrato:** `EquipamentoCultural`, `EstabelecimentoGastronomico` e `Evento` compartilham os dados que a busca, os filtros e o perfil do local usam (UC-004, UC-005, UC-006). Por isso esses dados ficam em `AbcLocal`, e cada subclasse guarda só os dados do seu tipo (RN-011, RN-012, RN-068). Como `AbcLocal` não é instanciável, todo local cadastrado precisa ser de uma das três especializações.
-- **Evento como especialização de local:** uma festa, um encontro ou outra programação pontual não se enquadra em equipamento cultural nem em estabelecimento gastronômico. `Evento` herda nome, descrição, endereço, estado, horários e imagens de `AbcLocal` e guarda só `inicio`, `fim` e `programacaoMusical`. Um evento pode ser sediado por outro local (associação `sedia`, opcional) ou acontecer por conta própria, como numa praça.
-- **Composição para conteúdos administrativos:** uma `Atracao` só existe vinculada a um equipamento, e uma `Oferta` só existe vinculada a um estabelecimento (RN-071). A remoção é lógica: o `estado` passa a `INATIVO` e o histórico fica em `RegistroAuditoria` (RN-074, RN-075).
+- **Evento como especialização de local:** uma festa, um encontro ou outra programação pontual não se enquadra em equipamento cultural nem em estabelecimento gastronômico. `Evento` herda nome, descrição, endereço, estado, horários e imagens de `AbcLocal` e guarda só `inicio`, `fim` e `programacaoMusical`. Um evento pode ser sediado por outro local (associação `sedia`, opcional) ou acontecer por conta própria, como numa praça. Como `Evento` também é um `AbcLocal`, a associação sozinha permitiria um evento sediar outro; a nota `{a sede não é um Evento}` fecha essa possibilidade, e o código a garante em `Evento.validateSede` (E3 de UC-090) e, no banco, em dois gatilhos sobre a tabela `locais`, que recusam inclusive gravações feitas fora da API. O ciclo de vida do evento está no ST04: nasce `PUBLICADO` ou `PENDENTE` (dados mínimos, sede publicada), é cancelado (`INATIVO`) ou arquivado ao fim do período (`ARQUIVADO`, RN-084). A agenda de cada local (UC-009) vem de `findAllEventosAgenda`, que lista só os eventos publicados que ele sedia.
+- **Composição para conteúdos administrativos:** uma `Atracao` só existe vinculada a um equipamento, e uma `Oferta` só existe vinculada a um estabelecimento (RN-071). `Imagem` é parte de duas composições (`AbcLocal` e `Atracao`), ligadas pela restrição `{xor}`: cada imagem pertence a exatamente um dos dois todos. Sem ela, as duas multiplicidades `0..1` admitiriam uma imagem com dois donos (ciclo de vida e contagem da RN-014 ambíguos) ou sem nenhum. No banco, a mesma regra é o `CHECK` da tabela `imagens`. A remoção é lógica: o `estado` passa a `INATIVO` e o histórico fica em `RegistroAuditoria` (RN-074, RN-075).
 - **Estado de publicação:** `AbcLocal`, `Atracao` e `Oferta` usam a mesma enumeração `EnumEstadoPublicacao`; `Evento` a herda de `AbcLocal`. Cadastros com dados mínimos pendentes ficam `PENDENTE` (A1 de UC-034, UC-039, UC-043 e UC-044). Ofertas vencidas ficam `INATIVO` ou `ARQUIVADO` (RN-073).
-- **Perfis administrativos:** `AbcAdministrador` tem três especializações, uma por ator do diagrama de casos de uso. O vínculo com o local (RN-066, RN-067) é a associação `administra`. Para equipamentos ela é de um para um. Um administrador de estabelecimento pode administrar um ou mais estabelecimentos, e cada estabelecimento tem um único administrador. O administrador da plataforma gerencia qualquer local e por isso não tem essa associação.
+- **Perfis administrativos:** `AbcAdministrador` tem três especializações, uma por ator do diagrama de casos de uso. O vínculo com o local (RN-066, RN-067) é a associação `administra`, com a mesma multiplicidade para os dois perfis: cada local tem no máximo um administrador (`0..1`), e cada administrador administra zero ou mais locais do seu tipo (`0..*`). O lado do administrador é `0..1` porque o local é cadastrado pelo administrador da plataforma (UC-034, UC-043) e nasce sem vínculo; o lado do local é `0..*` porque a conta pode existir antes de ser vinculada. Sem vínculo, a conta entra só com as permissões que não dependem de vínculo e é informada da limitação (A1 de UC-038); as ações de gestão continuam bloqueadas (RN-067). **Limitação assumida:** nenhum dos 14 casos de uso do recorte cria esse vínculo; no protótipo ele vem dos dados iniciais (seed). O administrador da plataforma gerencia qualquer local e por isso não tem essa associação.
 - **Auditoria:** `RegistroAuditoria` guarda responsável, data e hora, tipo de ação e recurso afetado (RN-076). `conteudoAnterior` guarda o histórico exigido pela RN-075.
 - **Horários:** `HorarioFuncionamento` separa horário regular e excepcional (feriados), para atender à RN-021 e ao A1 de UC-006.
 - **Proveniência:** `fonteDados` e `dataUltimaVerificacao` ficam em `AbcLocal` e atendem à RN-081 sem trazer o UC-071 de volta como caso de uso.
-- **Taxonomia controlada:** `Categoria` é classe, e não texto livre, porque os filtros só aceitam valores aprovados (RN-004 e E1 de UC-005). O público a que o local se adequa (família, crianças etc.) é tratado como categoria, e não como classe própria.
+- **Taxonomia controlada:** `Categoria` é classe, e não texto livre, porque os filtros só aceitam valores aprovados (RN-004 e E1 de UC-005). O público a que o local se adequa (família, crianças etc.) é tratado como categoria, e não como classe própria. Por isso a associação `classificado em` é `1..*` do lado de `Categoria`: um museu infantil é classificado ao mesmo tempo como "Museu" e "Família", e o filtro do UC-005 (`findAllByCategorias`) recebe várias categorias.
 
 ## Métodos
 
@@ -327,12 +339,13 @@ Métodos sublinhados (`{static}`) agem sobre a classe, como cadastro e consultas
 | SEQ06 | UC-044 Cadastrar oferta | `AbcAdministrador.can`, `Oferta.create`, `Oferta.getMissingData`, `Oferta.updateVisibility`, `RegistroAuditoria.create` |
 | SEQ07 | UC-034 Cadastrar equipamento | `AbcAdministrador.can`, `EquipamentoCultural.validateUniqueNome`, `EquipamentoCultural.create`, `AbcLocal.publish`, `RegistroAuditoria.create` |
 | SEQ08 | UC-006 Consultar perfil | `AbcLocal.findOnePublishedById`, `AbcLocal.isOpenAt`, `HorarioFuncionamento.covers` |
+| — | UC-090 Cadastrar evento | `AbcAdministrador.can`, `Evento.validatePeriodo`, `Evento.validateSede`, `Evento.create`, `AbcLocal.publish`, `RegistroAuditoria.create` |
 
 ## Pontos decididos na call
 
 | \# | Pergunta da issue #10 | Proposta deste protótipo |
 |----|-----------------------|--------------------------|
-| 1 | Existe a classe `Evento`? | **Sim, como especialização de `AbcLocal`.** UC-004 pesquisa eventos e UC-009 lista a programação com data, horário e programação musical. Atenção: nenhum dos 14 casos de uso cadastra eventos. A equipe precisa decidir se o evento entra como parte da atração ("programação associada", RN-012) ou se a origem dos eventos fica registrada como limitação. |
+| 1 | Existe a classe `Evento`? | **Sim, como especialização de `AbcLocal`.** UC-004 pesquisa eventos e UC-009 lista a programação com data, horário e programação musical. Atenção: nenhum dos 14 casos de uso cadastra eventos. A equipe precisa decidir se o evento entra como parte da atração ("programação associada", RN-012) ou se a origem dos eventos fica registrada como limitação. **Decisão posterior:** o cadastro foi especificado em um caso de uso próprio, o [UC-090](../casos-de-uso/UC-090), fora dos 14 priorizados, com ciclo de vida no ST04. |
 | 2 | `Sessao` vira classe? | **Sim.** UC-038 inicia uma sessão com escopo de acesso, e o SEQ03 (issue #20) vai precisar de um objeto para representá-la. |
 | 3 | `Usuario` e `Imagem` ficam? | **Usuario sai:** o visitante não se autentica (RN-022), então só os administradores têm conta; os dados de login ficam em `AbcAdministrador`. **Imagem fica:** UC-006 exibe fotos e a RN-014 exige pelo menos três para publicar. Falta alguém assumir `Imagem` nas issues de implementação (#29 a #32). |
 | 4 | Nomes | CamelCase sem acento, iguais aos do código: `Atracao`, `EquipamentoCultural`, `EstabelecimentoGastronomico`, `RegistroAuditoria`. |
@@ -347,7 +360,7 @@ Métodos sublinhados (`{static}`) agem sobre a classe, como cadastro e consultas
 | `EstabelecimentoGastronomico` | UC-043 | RN-011, RN-028, RN-095 |
 | `Atracao` | UC-039, UC-040, UC-041 | RN-012, RN-066, RN-071, RN-072, RN-074 |
 | `Oferta` | UC-044, UC-045, UC-046 | RN-069, RN-071, RN-072, RN-073 |
-| `Evento` | UC-004, UC-009 | RN-084 |
+| `Evento` | UC-004, UC-009, UC-090 | RN-066, RN-068, RN-071, RN-072, RN-076, RN-084 |
 | `AbcAdministrador` e especializações, `Sessao` | UC-038 e todos os casos administrativos | RN-023, RN-066, RN-067 |
 | `RegistroAuditoria` | Todos os casos administrativos | RN-075, RN-076 |
 

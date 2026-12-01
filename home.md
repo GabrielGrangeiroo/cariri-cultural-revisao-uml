@@ -50,6 +50,7 @@ Equipe 2 (Grupo 02): Alan, Cícero, Neto e Gabriel.
 | [UC-070](casos-de-uso/UC-070) | Buscar por proximidade |
 | [UC-071](casos-de-uso/UC-071) | Consultar procedência do dado e abrir canal externo |
 | [UC-080](casos-de-uso/UC-080) | Sinalizar e acompanhar dado incorreto |
+| [UC-090](casos-de-uso/UC-090) | Cadastrar evento (fora dos 14 priorizados) |
 
 ## 3. Modelagem estrutural
 
@@ -67,6 +68,7 @@ Equipe 2 (Grupo 02): Alan, Cícero, Neto e Gabriel.
 | --- | --- | --- | --- |
 | ST02 | [Estados da Oferta](modelos/estados-oferta) | Alan | [#17](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/work_items/17) |
 | ST03 | [Estados do Equipamento Cultural](modelos/estados-equipamento-cultural) | Gabriel | [#18](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/work_items/18) |
+| ST04 | [Estados do Evento](modelos/estados-evento) | Alan | — |
 
 ### 4.2 Diagramas de atividades
 

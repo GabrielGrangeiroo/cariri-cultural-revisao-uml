@@ -43,8 +43,8 @@ if (O perfil exige vínculo com local?) then (sim)
   if (Existe vínculo administrativo válido?) then (sim)
     :Definir as permissões do perfil\ne do local vinculado;
   else (não)
-    :Negar o acesso e orientar contato com\no administrador da plataforma (E3);
-    stop
+    :Definir somente as permissões que\nnão dependem de vínculo (A1);
+    :Informar a limitação ao administrador;
   endif
 else (não)
   :Definir as permissões do perfil administrativo;
@@ -55,8 +55,8 @@ endif
 stop
 
 legend bottom
-  Fluxos cobertos: principal, E1 (credenciais inválidas),
-  E2 (conta inativa) e E3 (ausência de vínculo obrigatório).
+  Fluxos cobertos: principal, A1 (conta sem vínculo com local),
+  E1 (credenciais inválidas) e E2 (conta inativa).
   A call deve confirmar decisões e eventuais ajustes antes da aprovação.
 endlegend
 @enduml

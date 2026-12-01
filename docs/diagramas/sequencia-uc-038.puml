@@ -29,21 +29,23 @@ else credenciais válidas
       conta inativa.
     end note
   else conta ativa
-    alt vínculo obrigatório ausente (E3)
-      note right of admin
-        Acesso negado:
-        vínculo obrigatório ausente.
-      end note
-    else acesso autorizado
-      admin -> sessao : create(administradorId)
-      sessao --> admin : Sessao(token, inicio, expiraEm)
-      admin -> sessao : findOneValidByToken(token)
+    admin -> sessao : create(administradorId)
+    sessao --> admin : Sessao(token, inicio, expiraEm)
 
-      alt token inválido ou expirado
-        sessao --> admin : null
-      else token válido
-        sessao --> admin : Sessao
-      end
+    opt conta sem vínculo com local (A1)
+      note right of admin
+        Sessão iniciada só com as permissões
+        que não dependem de vínculo; o sistema
+        informa a limitação ao administrador.
+      end note
+    end
+
+    admin -> sessao : findOneValidByToken(token)
+
+    alt token inválido ou expirado
+      sessao --> admin : null
+    else token válido
+      sessao --> admin : Sessao
     end
   end
 end
