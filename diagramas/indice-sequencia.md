@@ -6,13 +6,13 @@ Os diagramas estão organizados pelo número do caso de uso.
 
 ![Diagrama de sequência do UC-004](../docs/diagramas/sequencia-uc-004.svg)
 
-Mostra a busca por termo, com validação dos parâmetros, apresentação dos resultados e opções para corrigir ou refinar a pesquisa.
+Autor: Cicero Jesus · Revisor: Neto. Mostra a busca por termo, com validação dos parâmetros, apresentação dos resultados e opções para corrigir ou refinar a pesquisa.
 
 ## Sequência — UC-005
 
 ![Diagrama de sequência do UC-005](../docs/diagramas/sequencia-uc-005.svg)
 
-Mostra a filtragem por categoria e público, incluindo a alteração dos filtros e o tratamento de resultados ausentes ou falhas.
+Autor: Cicero Jesus · Revisor: Neto. Mostra a filtragem por categoria e público, incluindo a alteração dos filtros e o tratamento de resultados ausentes ou falhas.
 
 ## Sequência — UC-006
 
@@ -27,7 +27,7 @@ Mostra a filtragem por categoria e público, incluindo a alteração dos filtros
 
 ![Diagrama de sequência do UC-033](../docs/diagramas/sequencia-uc-033.svg)
 
-Mostra como compartilhar o link público do perfil por aplicativo ou copiá-lo, e o que acontece se o conteúdo deixar de estar disponível.
+Autor: Cicero Jesus · Revisor: Neto. Mostra como compartilhar o link público do perfil por aplicativo ou copiá-lo, e o que acontece se o conteúdo deixar de estar disponível.
 
 ## Sequência — UC-034
 
@@ -72,4 +72,4 @@ Mostra como compartilhar o link público do perfil por aplicativo ou copiá-lo, 
 
 ![Diagrama de sequência do UC-069](../docs/diagramas/sequencia-uc-069.svg)
 
-Mostra a validação do termo e dos filtros antes da busca, com orientações para corrigir parâmetros inválidos.
+Autor: Cicero Jesus · Revisor: Neto. Mostra a validação do termo e dos filtros antes da busca, com orientações para corrigir parâmetros inválidos.
