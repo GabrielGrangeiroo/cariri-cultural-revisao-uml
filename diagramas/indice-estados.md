@@ -2,11 +2,15 @@
 
 ## Estados do Equipamento Cultural
 
+**Responsável:** Gabriel · Tarefa: [#18](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/work_items/18) · [página do diagrama](../modelos/estados-equipamento-cultural)
+
 ![Diagrama de estados do Equipamento Cultural](../docs/diagramas/estados-equipamento-cultural.png)
 
 - [Código PlantUML](diagramas/codigo/estado-equipamento-cultural)
 
 ## Estados da Oferta
+
+**Responsável:** Alan · Tarefa: [#17](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/work_items/17) · [página do diagrama](../modelos/estados-oferta)
 
 ![Diagrama de estados da Oferta](../docs/diagramas/estados-oferta.png)
 
