@@ -23,12 +23,6 @@ Autor: Cicero Jesus · Revisor: Neto. Mostra a filtragem por categoria e públic
 - [Código PlantUML](diagramas/codigo/sequencia-uc-006)
 - [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-006.puml)
 
-## Sequência — UC-033
-
-![Diagrama de sequência do UC-033](../docs/diagramas/sequencia-uc-033.svg)
-
-Autor: Cicero Jesus · Revisor: Neto. Mostra como compartilhar o link público do perfil por aplicativo ou copiá-lo, e o que acontece se o conteúdo deixar de estar disponível.
-
 ## Sequência — UC-034
 
 ![Diagrama de sequência do UC-034](../docs/diagramas/sequencia-uc-034.png)
@@ -67,9 +61,3 @@ Autor: Cicero Jesus · Revisor: Neto. Mostra como compartilhar o link público d
 
 - [Código PlantUML](diagramas/codigo/sequencia-uc-045)
 - [Arquivo PlantUML editável](../docs/diagramas/sequencia-uc-045.puml)
-
-## Sequência — UC-069
-
-![Diagrama de sequência do UC-069](../docs/diagramas/sequencia-uc-069.svg)
-
-Autor: Cicero Jesus · Revisor: Neto. Mostra a validação do termo e dos filtros antes da busca, com orientações para corrigir parâmetros inválidos.
