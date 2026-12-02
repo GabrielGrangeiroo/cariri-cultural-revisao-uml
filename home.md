@@ -129,3 +129,5 @@ Páginas marcadas com "Origem: wiki de IHC" vêm do trabalho de IHC (equipe 6) e
 ## 8. Gestão
 
 Sprints = milestones, tarefas = issues, [quadro "Kanban TP1"](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/boards). Diagramas exigem call da equipe inteira (label `call em equipe`).
+
+- [Atas e registros de condução do trabalho (PDF)](docs/ES_MS_TrabalhoPratico_Equipe2_Atas.pdf): ATA-001 (15/06) e ATA-002 (30/11), contribuições, decisões, pendências e declaração de uso de IA.
