@@ -193,3 +193,27 @@ Remoção confirmada (A1 cancela), vínculo (E1), oferta inexistente, já inativ
 ![SEQ13 · UC-046 Remover oferta (Oferta · Delete lógico)](../docs/diagramas/sequencia-uc-046.png)
 
 - [Código PlantUML](codigo/sequencia-uc-046)
+
+## SEQ16 · UC-043 Cadastrar estabelecimento gastronômico (Estabelecimento · Create)
+
+**Responsável:** Gabriel · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/sequencia-uc-043)
+
+Cadastro pelo administrador da plataforma: permissão (E1), campos e formato de atendimento inválidos, CNPJ duplicado (A2) e decisão PUBLICADO/PENDENTE (A1).
+
+**Decisão:** Estabelecimento e equipamento compartilham AbcLocal: mesma validação, mesma regra de publicação e mesma auditoria.
+
+![SEQ16 · UC-043 Cadastrar estabelecimento gastronômico (Estabelecimento · Create)](../docs/diagramas/sequencia-uc-043.png)
+
+- [Código PlantUML](codigo/sequencia-uc-043)
+
+## SEQ17 · UC-090 Cadastrar evento (Evento · Create)
+
+**Responsável:** Alan · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/sequencia-uc-090)
+
+Cadastro por qualquer perfil administrativo: permissão na sede (E1), período inválido (E2), sede inexistente ou que é outro evento (E3) e PENDENTE quando a sede não está publicada (A1).
+
+**Decisão:** A permissão depende do perfil (can() polimórfico): a plataforma pode cadastrar sem sede; o administrador local, só nas sedes que administra.
+
+![SEQ17 · UC-090 Cadastrar evento (Evento · Create)](../docs/diagramas/sequencia-uc-090.png)
+
+- [Código PlantUML](codigo/sequencia-uc-090)

@@ -18,6 +18,26 @@ Fora do CRUD: [SEQ01](../modelos/sequencia-uc-004) e [SEQ02](../modelos/sequenci
 
 **Ponto para a equipe decidir:** a especificação também diz "de um a dois diagramas de sequência por integrante". Com os sete diagramas novos, cada integrante passa a ter de 3 a 4. A leitura proposta é que cada integrante **selecionou um contexto** e o CRUD obriga a separar suas operações; se a equipe preferir seguir a contagem literal, os diagramas novos podem ser apresentados como complemento do contexto selecionado.
 
+## Cobertura dos casos de uso administrativos
+
+Todo caso de uso dos três perfis administrativos tem um diagrama de atividades e um de sequência. O ciclo de vida das classes que esses casos alteram está nas máquinas de estados.
+
+| Perfil | Caso de uso | Atividade | Sequência | Estados |
+| --- | --- | --- | --- | --- |
+| Todos | UC-038 Autenticar administrador | [ACT03](../modelos/atividade-uc-038) | [SEQ03](../modelos/sequencia-uc-038) · [SEQ03-B](../modelos/sequencia-verificar-sessao) | — |
+| Plataforma | UC-034 Cadastrar equipamento cultural | [ACT04](../modelos/atividade-uc-034) | [SEQ07](../modelos/sequencia-uc-034) | [ST03](../modelos/estados-equipamento-cultural) |
+| Plataforma | UC-035 Editar equipamento cultural (A2 desativar/reativar) | [ACT11](../modelos/atividade-uc-035) | [SEQ14](../modelos/sequencia-uc-035) · [SEQ15](../modelos/sequencia-desativar-equipamento) | [ST03](../modelos/estados-equipamento-cultural) |
+| Plataforma | UC-043 Cadastrar estabelecimento gastronômico | [ACT12](../modelos/atividade-uc-043) | [SEQ16](../modelos/sequencia-uc-043) | ST03 (mesma regra de `AbcLocal`) |
+| Plataforma, equipamento e estabelecimento | UC-090 Cadastrar evento | [ACT13](../modelos/atividade-uc-090) | [SEQ17](../modelos/sequencia-uc-090) | [ST04](../modelos/estados-evento) |
+| Equipamento cultural | UC-039 Cadastrar atração | [ACT02](../modelos/atividade-uc-039) | [SEQ05](../modelos/sequencia-uc-039) | [ST01](../modelos/estados-atracao) |
+| Equipamento cultural | UC-040 Editar atração | [ACT14](../modelos/atividade-uc-040) | [SEQ10](../modelos/sequencia-uc-040) | [ST01](../modelos/estados-atracao) |
+| Equipamento cultural | UC-041 Remover atração | [ACT15](../modelos/atividade-uc-041) | [SEQ11](../modelos/sequencia-uc-041) | [ST01](../modelos/estados-atracao) |
+| Estabelecimento | UC-044 Cadastrar oferta | [ACT16](../modelos/atividade-uc-044) | [SEQ06](../modelos/sequencia-uc-044) | [ST02](../modelos/estados-oferta) |
+| Estabelecimento | UC-045 Editar oferta | [ACT05](../modelos/atividade-uc-045) | [SEQ04](../modelos/sequencia-uc-045) | [ST02](../modelos/estados-oferta) |
+| Estabelecimento | UC-046 Remover oferta | [ACT06](../modelos/atividade-uc-046) | [SEQ13](../modelos/sequencia-uc-046) | [ST02](../modelos/estados-oferta) |
+
+O Read das listas administrativas (SEQ09 e SEQ12) é o passo "listar" comum aos casos de editar e remover; aparece nas atividades ACT05, ACT06, ACT14 e ACT15.
+
 ## Achados e correções
 
 ### Diagramas de sequência
@@ -81,7 +101,9 @@ Fora do CRUD: [SEQ01](../modelos/sequencia-uc-004) e [SEQ02](../modelos/sequenci
 
 ## O que ainda depende da equipe
 
-- Revisão humana dos diagramas novos (SEQ03-B, SEQ09 a SEQ15, ST01) e da v2 dos que mudaram, com registro na ata.
+- **Divergência UC-043 × código:** o A2 do UC-043 considera duplicado o mesmo CNPJ **ou** a correspondência de nome, endereço e categoria (RN-095); o código só verifica o CNPJ (`validateUniqueCnpj`). Decidir entre implementar a segunda regra ou simplificar o A2.
+
+- Revisão humana dos diagramas novos (SEQ03-B, SEQ09 a SEQ17, ACT11 a ACT16, ST01) e da v2 dos que mudaram, com registro na ata.
 - Confirmar a leitura sobre "1 a 2 sequências por integrante" (seção acima).
 - Atualizar o DCU no Miro, se a equipe quiser manter o Miro como fonte; a v2 em PlantUML já está em `docs/diagramas/casos-de-uso.puml`.
 

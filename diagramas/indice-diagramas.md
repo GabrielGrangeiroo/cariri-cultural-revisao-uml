@@ -121,3 +121,75 @@ Oferta inexistente ou inativa (E2), escopo (E1), cancelamento (A1) e falha ao in
 ![ACT06 · UC-046 Remover oferta](../docs/diagramas/atividade-uc-046.png)
 
 - [Código PlantUML](codigo/atividade-uc-046)
+
+## ACT11 · UC-035 Editar equipamento cultural
+
+**Responsável:** Gabriel · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/atividade-uc-035)
+
+Edição com laço de correção (E2), reavaliação da publicação (A1) e desativar/reativar (A2) com efeito nas atrações e eventos.
+
+**Decisão:** Desativar é um fluxo alternativo da edição (a auditoria registra EDICAO), não um caso de uso de exclusão.
+
+![ACT11 · UC-035 Editar equipamento cultural](../docs/diagramas/atividade-uc-035.png)
+
+- [Código PlantUML](codigo/atividade-uc-035)
+
+## ACT12 · UC-043 Cadastrar estabelecimento gastronômico
+
+**Responsável:** Gabriel · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/atividade-uc-043)
+
+Sessão (E1), laço de correção, CNPJ duplicado (A2) e PUBLICADO/PENDENTE (A1) com auditoria.
+
+**Decisão:** Duplicidade abre o cadastro existente em vez de criar outro (RN-095).
+
+![ACT12 · UC-043 Cadastrar estabelecimento gastronômico](../docs/diagramas/atividade-uc-043.png)
+
+- [Código PlantUML](codigo/atividade-uc-043)
+
+## ACT13 · UC-090 Cadastrar evento
+
+**Responsável:** Alan · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/atividade-uc-090)
+
+Permissão na sede (E1), cancelamento (A2), período e sede inválidos (E2/E3) e PENDENTE fora da agenda (A1).
+
+**Decisão:** Evento é especialização de AbcLocal, mas a sede nunca é outro evento (invariante do CLS01).
+
+![ACT13 · UC-090 Cadastrar evento](../docs/diagramas/atividade-uc-090.png)
+
+- [Código PlantUML](codigo/atividade-uc-090)
+
+## ACT14 · UC-040 Editar atração
+
+**Responsável:** Alan · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/atividade-uc-040)
+
+Lista, vínculo (E1), recusa de atração removida, laço de correção (E2), cancelamento (A2) e PENDENTE (A1).
+
+**Decisão:** Atração INATIVA não volta pela edição (ST01).
+
+![ACT14 · UC-040 Editar atração](../docs/diagramas/atividade-uc-040.png)
+
+- [Código PlantUML](codigo/atividade-uc-040)
+
+## ACT15 · UC-041 Remover atração
+
+**Responsável:** Alan · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/atividade-uc-041)
+
+Lista, confirmação (A2 cancela), vínculo (E1), inexistente ou já inativa (E2) e remoção lógica com auditoria.
+
+**Decisão:** Remoção lógica: INATIVO e conteúdo anterior na auditoria (RN-074, RN-075).
+
+![ACT15 · UC-041 Remover atração](../docs/diagramas/atividade-uc-041.png)
+
+- [Código PlantUML](codigo/atividade-uc-041)
+
+## ACT16 · UC-044 Cadastrar oferta
+
+**Responsável:** Neto · **Revisor:** pendente · Tarefa: sem tarefa própria · [página do diagrama](../modelos/atividade-uc-044)
+
+Vínculo (E1), laço de correção do período (E2), cancelamento (A2) e PUBLICADO/PENDENTE (A1) com auditoria.
+
+**Decisão:** Oferta é publicidade do local: só aparece com estabelecimento ativo e dentro da validade (RN-069, RN-071).
+
+![ACT16 · UC-044 Cadastrar oferta](../docs/diagramas/atividade-uc-044.png)
+
+- [Código PlantUML](codigo/atividade-uc-044)

@@ -87,6 +87,12 @@ Equipe 2 (Grupo 02): Alan, Cícero, Neto e Gabriel.
 | ACT02 | [UC-039 — Cadastrar atração](modelos/atividade-uc-039) | Alan | Gabriel | [#13](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/work_items/13) |
 | ACT05 | [UC-045 — Editar oferta](modelos/atividade-uc-045) | Neto | pendente | — |
 | ACT06 | [UC-046 — Remover oferta](modelos/atividade-uc-046) | Neto | pendente | — |
+| ACT11 | [UC-035 — Editar equipamento cultural](modelos/atividade-uc-035) | Gabriel | pendente | — |
+| ACT12 | [UC-043 — Cadastrar estabelecimento gastronômico](modelos/atividade-uc-043) | Gabriel | pendente | — |
+| ACT13 | [UC-090 — Cadastrar evento](modelos/atividade-uc-090) | Alan | pendente | — |
+| ACT14 | [UC-040 — Editar atração](modelos/atividade-uc-040) | Alan | pendente | — |
+| ACT15 | [UC-041 — Remover atração](modelos/atividade-uc-041) | Alan | pendente | — |
+| ACT16 | [UC-044 — Cadastrar oferta](modelos/atividade-uc-044) | Neto | pendente | — |
 
 ### 4.3 Diagramas de sequência
 
@@ -110,6 +116,8 @@ Organizados por contexto CRUD: cada operação (Create, Read, Update, Delete) te
 | SEQ12 | [UC-045/046 — Consultar ofertas do estabelecimento · Oferta · Read](modelos/sequencia-listar-ofertas) | Cícero | pendente | — |
 | SEQ04 | [UC-045 — Editar oferta · Oferta · Update](modelos/sequencia-uc-045) | Neto | Alan | [#26](https://gitlab.com/ufca/cct/curso-engenharia-de-software/es-mds-2026-2/cariri-cultural/-/work_items/26) |
 | SEQ13 | [UC-046 — Remover oferta · Oferta · Delete lógico](modelos/sequencia-uc-046) | Neto | pendente | — |
+| SEQ16 | [UC-043 — Cadastrar estabelecimento gastronômico · Estabelecimento · Create](modelos/sequencia-uc-043) | Gabriel | pendente | — |
+| SEQ17 | [UC-090 — Cadastrar evento · Evento · Create](modelos/sequencia-uc-090) | Alan | pendente | — |
 
 Visão em página única: [estados](diagramas/indice-estados), [atividades](diagramas/indice-diagramas) e [sequência](diagramas/indice-sequencia).
 
@@ -119,10 +127,10 @@ Os diagramas sem tarefa própria no quadro têm a autoria registrada pela wiki e
 
 | Integrante | Diagramas |
 | --- | --- |
-| Alan | [CLS01](modelos/classes), [ST01](modelos/estados-atracao), [ST02](modelos/estados-oferta), [ST04](modelos/estados-evento), [ACT02](modelos/atividade-uc-039), [SEQ05](modelos/sequencia-uc-039), [SEQ06](modelos/sequencia-uc-044), [SEQ10](modelos/sequencia-uc-040), [SEQ11](modelos/sequencia-uc-041) |
+| Alan | [CLS01](modelos/classes), [ST01](modelos/estados-atracao), [ST02](modelos/estados-oferta), [ST04](modelos/estados-evento), [ACT02](modelos/atividade-uc-039), [SEQ05](modelos/sequencia-uc-039), [SEQ06](modelos/sequencia-uc-044), [SEQ10](modelos/sequencia-uc-040), [SEQ11](modelos/sequencia-uc-041), [ACT13](modelos/atividade-uc-090), [ACT14](modelos/atividade-uc-040), [ACT15](modelos/atividade-uc-041), [SEQ17](modelos/sequencia-uc-090) |
 | Cícero | [ACT01](modelos/atividade-uc-004), [ACT07](modelos/atividade-uc-005), [ACT08](modelos/atividade-uc-006), [ACT09](modelos/atividade-uc-033), [ACT10](modelos/atividade-uc-069), [SEQ01](modelos/sequencia-uc-004), [SEQ02](modelos/sequencia-uc-005), [SEQ09](modelos/sequencia-listar-atracoes), [SEQ12](modelos/sequencia-listar-ofertas) |
-| Neto | [ACT03](modelos/atividade-uc-038), [ACT05](modelos/atividade-uc-045), [ACT06](modelos/atividade-uc-046), [SEQ03](modelos/sequencia-uc-038), [SEQ03-B](modelos/sequencia-verificar-sessao), [SEQ04](modelos/sequencia-uc-045), [SEQ13](modelos/sequencia-uc-046) |
-| Gabriel | [DCU](modelos/casos-de-uso), [ST03](modelos/estados-equipamento-cultural), [ACT04](modelos/atividade-uc-034), [SEQ07](modelos/sequencia-uc-034), [SEQ08](modelos/sequencia-uc-006), [SEQ14](modelos/sequencia-uc-035), [SEQ15](modelos/sequencia-desativar-equipamento) |
+| Neto | [ACT03](modelos/atividade-uc-038), [ACT05](modelos/atividade-uc-045), [ACT06](modelos/atividade-uc-046), [SEQ03](modelos/sequencia-uc-038), [SEQ03-B](modelos/sequencia-verificar-sessao), [SEQ04](modelos/sequencia-uc-045), [SEQ13](modelos/sequencia-uc-046), [ACT16](modelos/atividade-uc-044) |
+| Gabriel | [DCU](modelos/casos-de-uso), [ST03](modelos/estados-equipamento-cultural), [ACT04](modelos/atividade-uc-034), [SEQ07](modelos/sequencia-uc-034), [SEQ08](modelos/sequencia-uc-006), [SEQ14](modelos/sequencia-uc-035), [SEQ15](modelos/sequencia-desativar-equipamento), [ACT11](modelos/atividade-uc-035), [ACT12](modelos/atividade-uc-043), [SEQ16](modelos/sequencia-uc-043) |
 
 ## 6. Implementação
 
