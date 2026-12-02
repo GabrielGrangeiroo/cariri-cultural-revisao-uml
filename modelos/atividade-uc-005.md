@@ -1,13 +1,18 @@
-# Atividade · UC-005 Filtrar locais e eventos por categoria e público
+# ACT07 · Atividade · UC-005 Filtrar locais e eventos por categoria e público
 
-**Responsável:** Cícero · **Tarefa no Kanban:** sem tarefa própria
+**Responsável:** Cícero · **Revisor:** pendente · **Tarefa no Kanban:** sem tarefa própria
 
-> Autoria registrada pela wiki e pelo histórico de commits: este diagrama não tem tarefa própria no quadro.
+**Caso de uso:** [UC-005](../casos-de-uso/UC-005)
 
-**Caso de uso:** [UC-005 — Filtrar locais e eventos por categoria e público](../casos-de-uso/UC-005)
+**O que mostra:** Laço de aplicar/alterar filtros (A1), resultado parcial (A2) e falha mantendo o resultado anterior (E1).
 
-![Atividade · UC-005 Filtrar locais e eventos por categoria e público](../docs/diagramas/Diagrma%20de%20Atividades%20-%20UC05.svg)
+**Decisão de modelagem:** v2: retiradas as barras pretas horizontais (em UML, barra é fork/join, não separador de etapas).
 
-- [Abrir a imagem](../docs/diagramas/Diagrma%20de%20Atividades%20-%20UC05.svg)
+![ACT07 · UC-005 Filtrar locais e eventos por categoria e público](../docs/diagramas/atividade-uc-005.png)
+
+- [Abrir a imagem](../docs/diagramas/atividade-uc-005.png)
+- [Arquivo editável PlantUML](../docs/diagramas/atividade-uc-005.puml)
+- [Código na wiki](../diagramas/codigo/atividade-uc-005)
+- [Revisão UML de 02/12](../diagramas/revisao-uml)
 
 [Voltar ao sumário](../home)

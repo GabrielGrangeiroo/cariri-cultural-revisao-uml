@@ -1,5 +1,6 @@
 @startuml
-title Diagrama de atividades — UC-033 Compartilhar perfil de local ou evento\nAutor: Cícero (ajuste de ator e A1: Alan) · Revisor: Neto
+title ACT09 · UC-033 Compartilhar perfil de local ou evento
+caption Autor: Cícero (ajuste de ator e A1: Alan) | Revisor: Neto
 skinparam shadowing false
 skinparam dpi 150
 skinparam defaultFontName Arial
@@ -22,11 +23,11 @@ DO PERFIL (SEM EXIGIR LOGIN);
 
 if (DISPOSITIVO OFERECE
 COMPARTILHAMENTO
-POR APLICATIVO?) then (SIM)
+POR APLICATIVO?) then ([sim])
   |VISITANTE|
   :COMPARTILHA O LINK EM
   APLICATIVO COMPATÍVEL;
-else (NÃO)
+else ([não])
   |SISTEMA|
   :ALTERNATIVO 01 (A1)
   EXIBE A OPÇÃO DE
@@ -48,10 +49,10 @@ LINK COMPARTILHADO;
 DO PERFIL COMPARTILHADO;
 
 if (PERFIL AINDA
-PUBLICADO?) then (SIM)
+PUBLICADO?) then ([sim])
   :EXIBE O PERFIL PÚBLICO
   (SEM AUTENTICAÇÃO);
-else (NÃO)
+else ([não])
   :EXCEÇÃO 01 (E1)
   INFORMA QUE O CONTEÚDO
   NÃO ESTÁ MAIS DISPONÍVEL,
