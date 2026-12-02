@@ -9,7 +9,7 @@ Repositório **privado e temporário** para a equipe estudar as mudanças propos
 | `wiki/main` | wiki como está hoje no GitLab |
 | `wiki/revisao-uml-0212` | wiki com os diagramas revisados e novos |
 
-Leia pelos dois Pull Requests (aba **Pull requests**): cada um mostra o diff completo e pode receber comentários por linha. O PDF de estudo enviado à equipe resume os achados e mostra o antes/depois dos diagramas.
+Leia pelos dois Pull Requests (aba **Pull requests**): cada um mostra o diff completo e pode receber comentários por linha. O PDF de estudo (`Cariri_Cultural_Revisao_UML_0212_estudo.pdf`, neste branch) resume os achados e mostra o antes/depois dos diagramas.
 
 Ponto de partida na wiki revisada: `diagramas/revisao-uml.md`.
 
