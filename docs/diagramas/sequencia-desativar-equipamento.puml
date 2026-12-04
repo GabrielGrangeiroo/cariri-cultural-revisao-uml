@@ -87,7 +87,11 @@ deactivate Evento
 loop para cada ev em eventos sediados
   equip -> ev : updateVisibility()
   activate ev
-  rnote over ev : {estado = PENDENTE}
+  alt ev.estado = INATIVO ou ARQUIVADO
+    rnote over ev : {estado preservado}
+  else estado não terminal
+    rnote over ev : {estado = PENDENTE}
+  end
   ev --> equip : estado
   deactivate ev
 end
@@ -95,7 +99,11 @@ end
 loop para cada a em equip.findAllAtracoes()
   equip -> a : updateVisibility()
   activate a
-  rnote over a : {estado = PENDENTE}
+  alt a.estado = INATIVO ou ARQUIVADO
+    rnote over a : {estado preservado}
+  else estado não terminal
+    rnote over a : {estado = PENDENTE}
+  end
   a --> equip : estado
   deactivate a
 end
@@ -110,10 +118,11 @@ deactivate RA
 
 api --> ui : 200 equip (INATIVO)
 deactivate api
-ui --> ator : equipamento e atrações fora da exibição pública
+ui --> ator : equipamento, atrações e eventos fora da exibição pública
 
 note over ator, api
-  Reativar: mesma rota com acao = "reativar" → reactivate() → PENDENTE,
-  exigindo nova verificação dos dados mínimos (ST03).
+  Reativar usa a mesma rota com acao = "reativar". O fluxo está em ACT11 e ST03:
+  somente INATIVO aceita reactivate(); o equipamento volta a PENDENTE e os
+  conteúdos vinculados são reavaliados sem alterar estados terminais.
 end note
 @enduml

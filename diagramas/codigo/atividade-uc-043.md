@@ -41,6 +41,7 @@ else ([autorizado])
 endif
 repeat
   |Administrador da plataforma|
+  :Informar nome, cidade, endereço e categorias;
   :Informar CNPJ (se houver), cardápio, faixa de preços,
   couvert, horários, formato de atendimento,
   regras do local e contato (RN-011);
@@ -49,7 +50,7 @@ repeat
   formato de atendimento;
   backward:Indicar os campos a corrigir;
 repeat while () is ([dados inválidos]) not ([válidos])
-if () then ([CNPJ já cadastrado])
+if () then ([duplicidade conforme RN-095])
   :A2 · Informar a duplicidade e abrir o
   cadastro existente, sem criar outro (RN-095); <<#DBEAFE>>
   stop

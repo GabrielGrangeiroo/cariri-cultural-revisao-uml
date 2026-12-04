@@ -26,11 +26,12 @@ state PUBLICADO
 PUBLICADO : entry / exibir na busca, no filtro e no perfil
 state INATIVO
 INATIVO : entry / aoMudarEstado() (RN-071, RN-072)
+INATIVO : update(id, dados) / persistir alterações e manter INATIVO
 INATIVO : publish() / recusar (ConflictError)
 INATIVO : inactivate() / recusar (ConflictError)
 
 [*] --> c : / create(dados) (UC-034)
-c --> PUBLICADO : [dados mínimos completos]\n(RN-068, RN-076)
+c --> PUBLICADO : [dados mínimos completos]\n(RN-068)
 c --> PENDENTE : [else] (A1 · RN-068)
 
 PENDENTE --> PUBLICADO : update(id, dados) [dados mínimos completos]

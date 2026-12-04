@@ -65,6 +65,11 @@ break nome, cidade ou categoria ausentes (E2)
 end
 
 EC -> EC : validateUniqueNome(nome, cidade)
+note right of EC
+  Divergência pendente: RN-095 usa CNPJ quando informado;
+  sem CNPJ, exige nome + endereço + categoria. O código
+  atual verifica somente nome + cidade.
+end note
 
 break equipamento já cadastrado (A2 · RN-095)
   EC --> api : ConflictError

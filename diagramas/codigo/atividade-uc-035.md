@@ -57,8 +57,13 @@ if () then ([desativar ou reativar (A2)])
       da exibição pública (RN-071, RN-072); <<#DBEAFE>>
     endif
   else ([reativar])
-    :Voltar a PENDENTE para nova
-    verificação dos dados mínimos (ST03); <<#DBEAFE>>
+    if () then ([estado diferente de INATIVO])
+      :E3 · Informar que não se aplica (ST03); <<#FEE2E2>>
+      stop
+    else ([INATIVO])
+      :Voltar a PENDENTE para nova
+      verificação dos dados mínimos (ST03); <<#DBEAFE>>
+    endif
   endif
 else ([alterar dados])
   |Administrador da plataforma|

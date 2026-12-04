@@ -57,6 +57,7 @@ Vis -- UC004
 Vis -- UC005
 Vis -- UC006
 Vis -- UC009
+Vis -- UC033
 
 UC004 ..> UC069 : <<include>>
 UC005 ..> UC069 : <<include>>
@@ -68,6 +69,10 @@ note on link
   extension point: compartilhar
 end note
 UC033 ..> UC009 : <<extend>>
+note on link
+  condition: {visitante aciona "Compartilhar"}
+  extension point: compartilhar
+end note
 
 Adm -- UC038
 

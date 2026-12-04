@@ -36,7 +36,7 @@ participant "adm:AdministradorPlataforma" as adm
 participant "EstabelecimentoGastronomico" as EG
 participant "RegistroAuditoria" as RA
 
-ator -> ui : informar CNPJ, cardápio, preços, horários,\nformato de atendimento e contato; confirmar
+ator -> ui : informar nome, cidade, endereço, categorias, CNPJ,\ncardápio, preços, horários, formato e contato; confirmar
 ui -> api : POST /estabelecimentos(token, dados)
 activate api
 ref over ui, api : SEQ03-B · Verificar sessão administrativa → adm
@@ -66,6 +66,10 @@ opt dados.cnpj informado
     ui --> ator : abrir o cadastro existente para conferência
   end
 end
+note right of EG
+  Divergência pendente: sem CNPJ, a RN-095 exige verificar
+  nome + endereço + categoria; o código atual não faz essa etapa.
+end note
 
 create "est:EstabelecimentoGastronomico" as est
 EG -> est : «create»

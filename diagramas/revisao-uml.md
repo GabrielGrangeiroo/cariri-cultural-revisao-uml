@@ -101,7 +101,7 @@ O Read das listas administrativas (SEQ09 e SEQ12) é o passo "listar" comum aos 
 
 ## O que ainda depende da equipe
 
-- **Divergência UC-043 × código:** o A2 do UC-043 considera duplicado o mesmo CNPJ **ou** a correspondência de nome, endereço e categoria (RN-095); o código só verifica o CNPJ (`validateUniqueCnpj`). Decidir entre implementar a segunda regra ou simplificar o A2.
+- **Divergência UC-034/UC-043 × código:** a RN-095 usa o mesmo CNPJ quando informado ou, sem CNPJ, a correspondência de nome, endereço e categoria. No UC-034, o código verifica somente nome e cidade (`validateUniqueNome`); no UC-043, verifica somente o CNPJ (`validateUniqueCnpj`). Decidir se o código implementará a RN-095 completa ou se a regra será formalmente simplificada antes do merge.
 
 - Revisão humana dos diagramas novos (SEQ03-B, SEQ09 a SEQ17, ACT11 a ACT16, ST01) e da v2 dos que mudaram, com registro na ata.
 - Confirmar a leitura sobre "1 a 2 sequências por integrante" (seção acima).

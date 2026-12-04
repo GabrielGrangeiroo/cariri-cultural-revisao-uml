@@ -34,7 +34,7 @@ endif
 :Informar identificação, localização,\nfuncionamento, responsável, CNPJ quando\naplicável e demais dados exigidos;
 
 |Sistema Cariri Cultural|
-:Validar os dados mínimos do cadastro (RN-068);
+:Validar os campos obrigatórios do cadastro;
 :Verificar duplicidade por CNPJ ou por\nnome, endereço e categoria (RN-095);
 
 if (Equipamento já cadastrado?) then ([sim])
@@ -43,13 +43,13 @@ if (Equipamento já cadastrado?) then ([sim])
   stop
 else ([não])
   :Registrar o equipamento;
-  :Registrar responsável, data, hora, ação e\nrecurso na auditoria (RN-076);
-
   if (Dados mínimos completos?) then ([sim])
     :Definir estado PUBLICADO e\ndisponibilizar o equipamento (RN-068);
   else ([não])
     :Definir estado PENDENTE e informar\nos campos necessários (A1 / RN-068);
   endif
+
+  :Registrar responsável, data, hora, ação e\nrecurso na auditoria (RN-076);
 
   :Apresentar confirmação, identificador\ne estado do equipamento;
 endif
